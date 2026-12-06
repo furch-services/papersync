@@ -37,13 +37,6 @@ keine neuen Befunde, Abdeckung ≥ 80 %, Duplikate ≤ 3 %. Zusätzlich läuft C
 Wöchentliche Updates für pip, Docker und GitHub Actions (`.github/dependabot.yml`). Das
 Python-Basis-Image ist auf 3.13 festgelegt; es werden nur Patch-Updates vorgeschlagen.
 
-## Anzahl der Unterstützer
-
-`.github/workflows/supporters.yml` läuft jeden Montag (oder manuell), zählt die Unterstützer auf
-Buy Me a Coffee über deren API (`scripts/update_supporters.py`, Secret `BMC_TOKEN`) und öffnet
-einen Pull Request, wenn sich die Zahl in der README geändert hat. Veröffentlicht wird nur die
-Anzahl, keine Namen.
-
 ## Release erstellen
 
 1. Version in `app/__init__.py` und `pyproject.toml` anheben.
