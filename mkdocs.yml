@@ -1,6 +1,6 @@
 site_name: PaperSync
 site_description: Self-hosted sync of Papierkram invoices to Paperless-ngx
-site_url: https://papersync.readthedocs.io/
+site_url: https://docs.papersync.furch-services.de/
 repo_url: https://github.com/furch-services/papersync
 repo_name: furch-services/papersync
 edit_uri: edit/main/docs/
