@@ -3,17 +3,20 @@ from datetime import UTC, datetime, timedelta
 from app.api.stats import build_stats
 from app.core.config import settings
 from app.repositories import document_repo, log_repo
+from app.sources.base import SourceDocument
+
+
+def _doc(papierkram_id: int) -> SourceDocument:
+    return SourceDocument(
+        source="papierkram",
+        document_type="invoice",
+        external_id=str(papierkram_id),
+        document_no=f"RE-{papierkram_id}",
+    )
 
 
 def _upload(db, papierkram_id: int) -> None:
-    document_repo.mark_processed(
-        db,
-        papierkram_id=papierkram_id,
-        task_uuid=f"task-{papierkram_id}",
-        invoice_no=f"RE-{papierkram_id}",
-        document_date=None,
-        total_gross=None,
-    )
+    document_repo.mark_processed(db, _doc(papierkram_id), task_uuid=f"task-{papierkram_id}")
 
 
 def test_stats_empty_database(db):
@@ -59,13 +62,7 @@ def test_stats_aggregates_sync_finished_logs(db):
 
 def test_stats_counts_permanently_failed(db):
     for _ in range(settings.MAX_RETRIES):
-        document_repo.mark_failed(
-            db,
-            papierkram_id=99,
-            invoice_no="RE-99",
-            document_date=None,
-            total_gross=None,
-        )
+        document_repo.mark_failed(db, _doc(99))
 
     stats = build_stats(db)
 

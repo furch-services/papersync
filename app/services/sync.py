@@ -6,9 +6,17 @@ from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.crypto import decrypt
+from app.models.app_settings import AppSettings
 from app.repositories import document_repo, log_repo, settings_repo, sync_state_repo
-from app.services.papierkram import Invoice, PapierkramService
 from app.services.paperless import PaperlessService
+from app.sources.base import (
+    DOCUMENT_TYPE_LABELS,
+    INVOICE,
+    DocumentSource,
+    SourceDocument,
+    document_label,
+)
+from app.sources.papierkram import PapierkramSource
 
 logger = logging.getLogger("papersync.sync")
 
@@ -25,7 +33,7 @@ class SyncService:
     def __init__(self, db: Session) -> None:
         self._db = db
 
-    def _build_clients(self) -> tuple[PapierkramService, PaperlessService] | None:
+    def _build_clients(self) -> tuple[DocumentSource, PaperlessService] | None:
         cfg = settings_repo.get_settings(self._db)
         if not cfg or not cfg.papierkram_api_url or not cfg.paperless_base_url:
             log_repo.write_log(self._db, "ERROR", "sync", "Settings not configured — aborting sync")
@@ -38,75 +46,66 @@ class SyncService:
             log_repo.write_log(self._db, "ERROR", "sync", f"Failed to decrypt credentials: {exc}")
             return None
 
-        return PapierkramService(cfg.papierkram_api_url, pk_key), PaperlessService(cfg.paperless_base_url, pl_token)
+        source = PapierkramSource(cfg.papierkram_api_url, pk_key)
+        return source, PaperlessService(cfg.paperless_base_url, pl_token)
 
-    def _fetch_invoices(self, pk: PapierkramService) -> list[Invoice] | None:
-        try:
-            return pk.list_sent_invoices()
-        except Exception as exc:
-            msg = f"Failed to fetch invoices from Papierkram: {exc}"
-            log_repo.write_log(self._db, "ERROR", "papierkram", msg)
-            sync_state_repo.record_sync_error(self._db, msg)
-            return None
+    def _enabled_document_types(self, source: DocumentSource) -> list[str]:
+        # Only invoices for now; per-type selection follows with multiple document types (#8)
+        return [t for t in (INVOICE,) if t in source.supported_document_types()]
 
-    def _upload_invoice(
+    def _fetch_documents(self, source: DocumentSource) -> list[SourceDocument] | None:
+        documents: list[SourceDocument] = []
+        for document_type in self._enabled_document_types(source):
+            try:
+                documents.extend(source.list_documents(document_type))
+            except Exception as exc:
+                msg = f"Failed to fetch {document_type} documents from {source.name}: {exc}"
+                log_repo.write_log(self._db, "ERROR", source.name, msg)
+                sync_state_repo.record_sync_error(self._db, msg)
+                return None
+        return documents
+
+    def _upload_document(
         self,
-        invoice: Invoice,
-        pk: PapierkramService,
+        document: SourceDocument,
+        source: DocumentSource,
         pl: PaperlessService,
-        cfg: object,
+        cfg: AppSettings | None,
     ) -> tuple[int, int]:
         """Returns (uploaded, errors) delta."""
+        label = document_label(document)
         try:
-            pdf_bytes = pk.download_pdf(invoice.id)
+            file = source.download(document)
         except Exception as exc:
-            log_repo.write_log(self._db, "ERROR", "papierkram",
-                f"PDF download failed for invoice {invoice.id}: {exc}")
-            document_repo.mark_failed(
-                self._db,
-                papierkram_id=invoice.id,
-                invoice_no=invoice.invoice_no,
-                document_date=invoice.document_date,
-                total_gross=invoice.total_gross,
+            log_repo.write_log(
+                self._db, "ERROR", source.name, f"Download failed for {label}: {exc}"
             )
+            document_repo.mark_failed(self._db, document)
             return 0, 1
 
-        tags = json.loads(cfg.default_tags) if cfg and cfg.default_tags else []  # type: ignore[union-attr]
-        filename = f"invoice_{invoice.invoice_no or invoice.id}.pdf"
-        title = invoice.name or f"Rechnung {invoice.invoice_no or invoice.id}"
+        tags = json.loads(cfg.default_tags) if cfg and cfg.default_tags else []
+        type_label = DOCUMENT_TYPE_LABELS.get(document.document_type, document.document_type)
+        title = document.title or f"{type_label} {document.document_no or document.external_id}"
 
         try:
             task_uuid = pl.upload_document(
-                pdf_bytes=pdf_bytes,
-                filename=filename,
+                pdf_bytes=file.content,
+                filename=file.filename,
                 title=title,
-                created=invoice.document_date,
-                correspondent=cfg.default_correspondent if cfg else None,  # type: ignore[union-attr]
-                document_type=cfg.default_document_type if cfg else None,  # type: ignore[union-attr]
+                created=document.document_date,
+                correspondent=cfg.default_correspondent if cfg else None,
+                document_type=cfg.default_document_type if cfg else None,
                 tags=tags,
             )
         except Exception as exc:
-            log_repo.write_log(self._db, "ERROR", "paperless",
-                f"Paperless upload failed for invoice {invoice.id}: {exc}")
-            document_repo.mark_failed(
-                self._db,
-                papierkram_id=invoice.id,
-                invoice_no=invoice.invoice_no,
-                document_date=invoice.document_date,
-                total_gross=invoice.total_gross,
+            log_repo.write_log(
+                self._db, "ERROR", "paperless", f"Paperless upload failed for {label}: {exc}"
             )
+            document_repo.mark_failed(self._db, document)
             return 0, 1
 
-        document_repo.mark_processed(
-            self._db,
-            papierkram_id=invoice.id,
-            task_uuid=task_uuid,
-            invoice_no=invoice.invoice_no,
-            document_date=invoice.document_date,
-            total_gross=invoice.total_gross,
-        )
-        log_repo.write_log(self._db, "INFO", "sync",
-            f"Uploaded invoice {invoice.invoice_no or invoice.id} (task: {task_uuid})")
+        document_repo.mark_processed(self._db, document, task_uuid=task_uuid)
+        log_repo.write_log(self._db, "INFO", "sync", f"Uploaded {label} (task: {task_uuid})")
         return 1, 0
 
     def _finalize(self, uploaded: int, errors: int) -> None:
@@ -123,10 +122,10 @@ class SyncService:
         if clients is None:
             return SyncResult(uploaded=0, skipped=0, errors=1, dry_run=dry_run)
 
-        pk, pl = clients
-        invoices = self._fetch_invoices(pk)
-        if invoices is None:
-            pk.close()
+        source, pl = clients
+        documents = self._fetch_documents(source)
+        if documents is None:
+            source.close()
             pl.close()
             return SyncResult(uploaded=0, skipped=0, errors=1, dry_run=dry_run)
 
@@ -134,29 +133,28 @@ class SyncService:
         max_retries = settings.MAX_RETRIES
         uploaded = skipped = errors = 0
 
-        for invoice in invoices:
-            if document_repo.is_processed(self._db, invoice.id):
+        for document in documents:
+            label = document_label(document)
+            if document_repo.is_processed(self._db, document):
                 skipped += 1
                 continue
-            if document_repo.is_permanently_failed(self._db, invoice.id, max_retries):
+            if document_repo.is_permanently_failed(self._db, document, max_retries):
                 log_repo.write_log(self._db, "WARNING", "sync",
-                    f"Invoice {invoice.invoice_no or invoice.id} permanently failed after "
-                    f"{max_retries} attempts, skipping")
+                    f"{label} permanently failed after {max_retries} attempts, skipping")
                 skipped += 1
                 continue
             if dry_run:
-                log_repo.write_log(self._db, "INFO", "sync",
-                    f"[DRY RUN] Would upload invoice {invoice.invoice_no or invoice.id}")
+                log_repo.write_log(self._db, "INFO", "sync", f"[DRY RUN] Would upload {label}")
                 uploaded += 1
                 continue
-            up, err = self._upload_invoice(invoice, pk, pl, cfg)
+            up, err = self._upload_document(document, source, pl, cfg)
             uploaded += up
             errors += err
 
         if not dry_run:
             self._resolve_pending_tasks(pl)
 
-        pk.close()
+        source.close()
         pl.close()
         self._finalize(uploaded, errors)
         log_repo.write_log(self._db, "INFO", "sync",
@@ -170,6 +168,6 @@ class SyncService:
                 status = pl.get_task_status(doc.paperless_task_uuid)
                 result_id = status.get("related_document")
                 if result_id:
-                    document_repo.update_paperless_id(self._db, doc.papierkram_document_id, result_id)
+                    document_repo.update_paperless_id(self._db, doc.id, result_id)
             except Exception as exc:
                 logger.warning("Could not resolve task %s: %s", doc.paperless_task_uuid, exc)

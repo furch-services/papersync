@@ -32,7 +32,7 @@ def test_dry_run_does_not_upload(db):
         Invoice(id=1, name="Test", invoice_no="RE-001", document_date="2024-01-01",
                 state="open", total_gross=100.0)
     ]
-    with patch("app.services.sync.PapierkramService") as MockPK, \
+    with patch("app.sources.papierkram.PapierkramService") as MockPK, \
          patch("app.services.sync.PaperlessService") as MockPL:
         MockPK.return_value.list_sent_invoices.return_value = mock_invoices
         MockPL.return_value.upload_document.return_value = "uuid-123"
@@ -48,10 +48,10 @@ def test_skips_already_processed(db):
     from app.models.processed_document import ProcessedDocument
 
     _make_settings(db)
-    db.add(ProcessedDocument(papierkram_document_id=99, uploaded_at=datetime.now(timezone.utc)))
+    db.add(ProcessedDocument(external_id="99", uploaded_at=datetime.now(timezone.utc)))
     db.commit()
 
-    with patch("app.services.sync.PapierkramService") as MockPK, \
+    with patch("app.sources.papierkram.PapierkramService") as MockPK, \
          patch("app.services.sync.PaperlessService") as MockPL:
         MockPK.return_value.list_sent_invoices.return_value = [
             Invoice(id=99, name="Done", invoice_no="RE-099",
@@ -70,7 +70,7 @@ def test_full_sync_uploads_new_invoice(db):
         Invoice(id=5, name="New", invoice_no="RE-005", document_date="2024-03-01",
                 state="open", total_gross=200.0)
     ]
-    with patch("app.services.sync.PapierkramService") as MockPK, \
+    with patch("app.sources.papierkram.PapierkramService") as MockPK, \
          patch("app.services.sync.PaperlessService") as MockPL:
         MockPK.return_value.list_sent_invoices.return_value = mock_invoices
         MockPK.return_value.download_pdf.return_value = b"%PDF-1.4"
@@ -92,7 +92,7 @@ def test_sync_aborts_when_settings_missing(db):
 
 def test_sync_handles_pdf_download_error(db):
     _make_settings(db)
-    with patch("app.services.sync.PapierkramService") as MockPK, \
+    with patch("app.sources.papierkram.PapierkramService") as MockPK, \
          patch("app.services.sync.PaperlessService") as MockPL:
         MockPK.return_value.list_sent_invoices.return_value = [
             Invoice(id=7, name="Fail", invoice_no="RE-007",
@@ -109,7 +109,7 @@ def test_sync_handles_pdf_download_error(db):
 
 def test_sync_handles_fetch_invoices_error(db):
     _make_settings(db)
-    with patch("app.services.sync.PapierkramService") as MockPK, \
+    with patch("app.sources.papierkram.PapierkramService") as MockPK, \
          patch("app.services.sync.PaperlessService"):
         MockPK.return_value.list_sent_invoices.side_effect = Exception("Timeout")
 
@@ -120,7 +120,7 @@ def test_sync_handles_fetch_invoices_error(db):
 
 def test_sync_handles_upload_error(db):
     _make_settings(db)
-    with patch("app.services.sync.PapierkramService") as MockPK, \
+    with patch("app.sources.papierkram.PapierkramService") as MockPK, \
          patch("app.services.sync.PaperlessService") as MockPL:
         MockPK.return_value.list_sent_invoices.return_value = [
             Invoice(id=8, name="UpFail", invoice_no="RE-008",
@@ -134,3 +134,34 @@ def test_sync_handles_upload_error(db):
 
     assert result.errors == 1
     assert result.uploaded == 0
+
+
+def test_dedup_is_per_document_type(db):
+    from app.models.processed_document import ProcessedDocument
+
+    _make_settings(db)
+    # An estimate with the same Papierkram ID must not block invoice 99
+    db.add(ProcessedDocument(
+        document_type="estimate", external_id="99", uploaded_at=datetime.now(timezone.utc)
+    ))
+    db.commit()
+
+    with patch("app.sources.papierkram.PapierkramService") as MockPK, \
+         patch("app.services.sync.PaperlessService") as MockPL:
+        MockPK.return_value.list_sent_invoices.return_value = [
+            Invoice(id=99, name=None, invoice_no="RE-099",
+                    document_date="2024-01-01", state="open", total_gross=100.0)
+        ]
+        MockPK.return_value.download_pdf.return_value = b"%PDF"
+        MockPL.return_value.upload_document.return_value = "task-1"
+        MockPL.return_value.get_task_status.return_value = {"related_document": 321}
+
+        result = SyncService(db).run_sync(dry_run=False)
+
+    assert result.uploaded == 1
+    kwargs = MockPL.return_value.upload_document.call_args.kwargs
+    assert kwargs["title"] == "Rechnung RE-099"
+    assert kwargs["filename"] == "invoice_RE-099.pdf"
+    invoice = db.query(ProcessedDocument).filter_by(document_type="invoice", external_id="99").one()
+    assert invoice.paperless_document_id == 321
+    assert invoice.status == "UPLOADED"

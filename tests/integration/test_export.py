@@ -11,7 +11,7 @@ def _parse(text: str) -> list[list[str]]:
 
 
 def _add_doc(db, papierkram_id: int, **kwargs) -> ProcessedDocument:
-    doc = ProcessedDocument(papierkram_document_id=papierkram_id, **kwargs)
+    doc = ProcessedDocument(external_id=str(papierkram_id), **kwargs)
     db.add(doc)
     db.flush()
     return doc
@@ -25,15 +25,15 @@ def test_build_csv_empty_has_header_only():
 
 def test_build_csv_formats_values():
     doc = ProcessedDocument(
-        papierkram_document_id=1,
-        invoice_no="RE-2026-001",
+        external_id="1",
+        document_no="RE-2026-001",
         document_date="2026-11-30",
         total_gross=1190.5,
         status=UPLOADED,
         paperless_document_id=77,
         uploaded_at=datetime(2026, 12, 1, 8, 30, 15),
     )
-    missing = ProcessedDocument(papierkram_document_id=2, status=FAILED)
+    missing = ProcessedDocument(external_id="2", status=FAILED)
 
     rows = _parse(build_sync_history_csv([doc, missing]))
 
@@ -50,7 +50,7 @@ def test_build_csv_formats_values():
 
 def test_build_csv_neutralises_formulas():
     doc = ProcessedDocument(
-        papierkram_document_id=1, invoice_no='=HYPERLINK("x")', status=UPLOADED
+        external_id="1", document_no='=HYPERLINK("x")', status=UPLOADED
     )
 
     rows = _parse(build_sync_history_csv([doc]))
@@ -60,7 +60,7 @@ def test_build_csv_neutralises_formulas():
 
 def test_export_endpoint_returns_all_documents(client, db):
     for i in range(1, 61):  # more than one page of the documents list
-        _add_doc(db, i, invoice_no=f"RE-{i:04d}", status=UPLOADED)
+        _add_doc(db, i, document_no=f"RE-{i:04d}", status=UPLOADED)
     db.commit()
 
     response = client.get("/api/export/sync-history.csv")

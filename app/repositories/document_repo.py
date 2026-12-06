@@ -4,71 +4,68 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.models.processed_document import FAILED, PENDING, UPLOADED, ProcessedDocument
+from app.sources.base import SourceDocument
 
 
-def is_processed(db: Session, papierkram_id: int) -> bool:
-    doc = db.query(ProcessedDocument).filter_by(papierkram_document_id=papierkram_id).first()
+def _find(db: Session, document: SourceDocument) -> ProcessedDocument | None:
+    return (
+        db.query(ProcessedDocument)
+        .filter_by(
+            source=document.source,
+            document_type=document.document_type,
+            external_id=document.external_id,
+        )
+        .first()
+    )
+
+
+def is_processed(db: Session, document: SourceDocument) -> bool:
+    doc = _find(db, document)
     return doc is not None and doc.status in (PENDING, UPLOADED)
 
 
-def is_permanently_failed(db: Session, papierkram_id: int, max_retries: int) -> bool:
-    doc = db.query(ProcessedDocument).filter_by(papierkram_document_id=papierkram_id).first()
+def is_permanently_failed(db: Session, document: SourceDocument, max_retries: int) -> bool:
+    doc = _find(db, document)
     return doc is not None and doc.status == FAILED and doc.retry_count >= max_retries
 
 
+def _new_record(document: SourceDocument, status: str, retry_count: int) -> ProcessedDocument:
+    return ProcessedDocument(
+        source=document.source,
+        document_type=document.document_type,
+        external_id=document.external_id,
+        document_no=document.document_no,
+        document_date=document.document_date,
+        total_gross=document.total_gross,
+        uploaded_at=datetime.now(timezone.utc),
+        status=status,
+        retry_count=retry_count,
+    )
+
+
 def mark_processed(
-    db: Session,
-    papierkram_id: int,
-    task_uuid: str | None,
-    invoice_no: str | None,
-    document_date: str | None,
-    total_gross: float | None,
+    db: Session, document: SourceDocument, task_uuid: str | None
 ) -> ProcessedDocument:
-    doc = db.query(ProcessedDocument).filter_by(papierkram_document_id=papierkram_id).first()
-    now = datetime.now(timezone.utc)
+    doc = _find(db, document)
     if doc is None:
-        doc = ProcessedDocument(
-            papierkram_document_id=papierkram_id,
-            paperless_task_uuid=task_uuid,
-            invoice_no=invoice_no,
-            document_date=document_date,
-            total_gross=total_gross,
-            uploaded_at=now,
-            status=PENDING,
-            retry_count=0,
-        )
+        doc = _new_record(document, PENDING, 0)
         db.add(doc)
     else:
-        doc.paperless_task_uuid = task_uuid
-        doc.invoice_no = invoice_no
-        doc.document_date = document_date
-        doc.total_gross = total_gross
-        doc.uploaded_at = now
+        doc.document_no = document.document_no
+        doc.document_date = document.document_date
+        doc.total_gross = document.total_gross
+        doc.uploaded_at = datetime.now(timezone.utc)
         doc.status = PENDING
         doc.retry_count = 0
+    doc.paperless_task_uuid = task_uuid
     db.flush()
     return doc
 
 
-def mark_failed(
-    db: Session,
-    papierkram_id: int,
-    invoice_no: str | None,
-    document_date: str | None,
-    total_gross: float | None,
-) -> ProcessedDocument:
-    doc = db.query(ProcessedDocument).filter_by(papierkram_document_id=papierkram_id).first()
-    now = datetime.now(timezone.utc)
+def mark_failed(db: Session, document: SourceDocument) -> ProcessedDocument:
+    doc = _find(db, document)
     if doc is None:
-        doc = ProcessedDocument(
-            papierkram_document_id=papierkram_id,
-            invoice_no=invoice_no,
-            document_date=document_date,
-            total_gross=total_gross,
-            uploaded_at=now,
-            status=FAILED,
-            retry_count=1,
-        )
+        doc = _new_record(document, FAILED, 1)
         db.add(doc)
     else:
         doc.retry_count += 1
@@ -77,8 +74,8 @@ def mark_failed(
     return doc
 
 
-def update_paperless_id(db: Session, papierkram_id: int, paperless_id: int) -> None:
-    db.query(ProcessedDocument).filter_by(papierkram_document_id=papierkram_id).update(
+def update_paperless_id(db: Session, record_id: int, paperless_id: int) -> None:
+    db.query(ProcessedDocument).filter_by(id=record_id).update(
         {"paperless_document_id": paperless_id, "status": UPLOADED}
     )
 
@@ -139,7 +136,7 @@ def list_documents(
 ) -> tuple[list[ProcessedDocument], int]:
     q = db.query(ProcessedDocument)
     if search:
-        q = q.filter(ProcessedDocument.invoice_no.ilike(f"%{search}%"))
+        q = q.filter(ProcessedDocument.document_no.ilike(f"%{search}%"))
     total = q.count()
     items = (
         q.order_by(ProcessedDocument.uploaded_at.desc(), ProcessedDocument.id.desc())

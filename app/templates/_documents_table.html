@@ -17,7 +17,7 @@
     {% set doc = row.doc %}
     {% set label, colour = row.status %}
     <tr>
-      <td class="font-monospace">{{ doc.invoice_no or "—" }}</td>
+      <td class="font-monospace">{{ doc.document_no or "—" }}</td>
       <td class="text-nowrap">{{ doc.document_date or "—" }}</td>
       <td class="text-end text-nowrap">{{ doc.total_gross | eur }}</td>
       <td><span class="badge text-bg-{{ colour }}">{{ label }}</span></td>

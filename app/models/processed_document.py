@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, Float, Index, Integer, String, func
+from sqlalchemy import DateTime, Float, Integer, String, UniqueConstraint, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
@@ -12,13 +12,17 @@ FAILED = "FAILED"
 
 class ProcessedDocument(Base):
     __tablename__ = "processed_documents"
-    __table_args__ = (Index("idx_processed_papierkram_id", "papierkram_document_id", unique=True),)
+    __table_args__ = (
+        UniqueConstraint("source", "document_type", "external_id", name="uq_processed_document"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    papierkram_document_id: Mapped[int] = mapped_column(Integer, nullable=False, unique=True)
+    source: Mapped[str] = mapped_column(String(32), nullable=False, default="papierkram")
+    document_type: Mapped[str] = mapped_column(String(32), nullable=False, default="invoice")
+    external_id: Mapped[str] = mapped_column(String(64), nullable=False)
     paperless_document_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     paperless_task_uuid: Mapped[str | None] = mapped_column(String, nullable=True)
-    invoice_no: Mapped[str | None] = mapped_column(String, nullable=True)
+    document_no: Mapped[str | None] = mapped_column(String, nullable=True)
     document_date: Mapped[str | None] = mapped_column(String, nullable=True)
     total_gross: Mapped[float | None] = mapped_column(Float, nullable=True)
     uploaded_at: Mapped[datetime] = mapped_column(DateTime, default=func.now())
