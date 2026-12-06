@@ -41,15 +41,10 @@ logs/
 *.swp
 *.swo
 
-# Claude Code / Claudify
+# Claude Code
 .claude/
-.mcp.json
 CLAUDE.md
 CLAUDE.local.md
-SETUP.md
-Task Board.md
-Scratchpad.md
-Daily Notes/
 
 # Default MacOS Files
 .DS_Store
