@@ -4,7 +4,12 @@ from fastapi import APIRouter, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 
-from app.core.auth import SESSION_COOKIE, check_credentials, create_session_token, revoke_session_token
+from app.core.auth import (
+    SESSION_COOKIE,
+    check_credentials,
+    create_session_token,
+    revoke_session_token,
+)
 from app.core.config import settings
 
 router = APIRouter()

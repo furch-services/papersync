@@ -56,7 +56,9 @@ def webhook_trigger(
 ) -> JSONResponse:
     if not settings.WEBHOOK_SECRET:
         return JSONResponse({"detail": "Webhook not configured"}, status_code=503)
-    if not authorization or not hmac.compare_digest(authorization, f"Bearer {settings.WEBHOOK_SECRET}"):
+    if not authorization or not hmac.compare_digest(
+        authorization, f"Bearer {settings.WEBHOOK_SECRET}"
+    ):
         return JSONResponse({"detail": "Unauthorized"}, status_code=401)
     background_tasks.add_task(_run_sync, dry_run=dry_run)
     return JSONResponse({"status": "started"}, status_code=202)
@@ -78,5 +80,7 @@ async def trigger_test_run(
         return RedirectResponse("/dashboard?error=csrf", status_code=303)
 
     result = SyncService(db).run_sync(dry_run=True)
-    template = "_dry_run_result.html" if request.headers.get("HX-Request") else "dry_run_result.html"
+    template = (
+        "_dry_run_result.html" if request.headers.get("HX-Request") else "dry_run_result.html"
+    )
     return templates.TemplateResponse(request, template, {"result": result})

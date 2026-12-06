@@ -15,8 +15,8 @@ if db_url:
     config.set_main_option("sqlalchemy.url", db_url)
 
 # Import all models so Alembic can detect them
-from app.core.database import Base  # noqa: E402
 import app.models  # noqa: E402, F401
+from app.core.database import Base  # noqa: E402
 
 target_metadata = Base.metadata
 

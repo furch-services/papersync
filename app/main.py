@@ -1,8 +1,8 @@
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
-from typing import AsyncGenerator
 
-from alembic.config import Config as AlembicConfig
 from alembic import command as alembic_command
+from alembic.config import Config as AlembicConfig
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -10,15 +10,16 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import RedirectResponse, Response
 
 from app import __version__
+from app.api import auth as auth_router
+from app.api import dashboard, documents, export, logs, stats, sync
+from app.api import settings as settings_router
 from app.core.auth import SESSION_COOKIE, verify_session_token
 from app.core.config import settings
 from app.core.database import engine, get_db
 from app.core.logging_config import setup_logging
-from app.repositories.settings_repo import get_settings
 from app.repositories import sync_state_repo
+from app.repositories.settings_repo import get_settings
 from app.scheduler import scheduler as sched
-from app.api import auth as auth_router, dashboard, documents, export, logs, settings as settings_router, stats, sync
-
 
 _AUTH_EXEMPT = {"/login", "/health", "/sync/trigger"}
 
@@ -46,7 +47,7 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
+async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     # Logging
     logger = setup_logging(log_level=settings.LOG_LEVEL, log_file=settings.LOG_FILE)
     logger.info("PaperSync starting up")

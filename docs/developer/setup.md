@@ -44,8 +44,11 @@ pytest tests/ --cov=app --cov-report=term-missing
 
 ```bash
 pip install ruff
-ruff check app tests
+ruff check app tests migrations
+ruff format app tests migrations
 ```
+
+CI runs `ruff check` and `ruff format --check` and fails on findings.
 
 ## Docker
 

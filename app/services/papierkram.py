@@ -47,7 +47,9 @@ class PapierkramService:
     def _get(self, path: str, **params: object) -> dict:
         # Strip leading slash so httpx resolves relative to base_url (which has trailing slash)
         rel_path = path.lstrip("/")
-        response = self._client.get(rel_path, params={k: v for k, v in params.items() if v is not None})
+        response = self._client.get(
+            rel_path, params={k: v for k, v in params.items() if v is not None}
+        )
         response.raise_for_status()
         return response.json()
 
@@ -61,14 +63,18 @@ class PapierkramService:
             entries = data.get("entries", [])
             logger.debug(
                 "Papierkram page %d: %d entries, has_more=%s",
-                page, len(entries), data.get("has_more"),
+                page,
+                len(entries),
+                data.get("has_more"),
             )
             for entry in entries:
                 state = entry.get("state", "")
                 if state not in SENT_STATES:
                     logger.debug(
                         "Skipping invoice %s (invoice_no=%s) with state=%r",
-                        entry.get("id"), entry.get("invoice_no"), state,
+                        entry.get("id"),
+                        entry.get("invoice_no"),
+                        state,
                     )
                     continue
                 invoices.append(

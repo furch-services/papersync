@@ -7,6 +7,24 @@ requires-python = ">=3.13"
 [tool.ruff]
 target-version = "py313"
 line-length = 100
+# TEMPORARY: files changed by PR #49 are linted once it is merged (avoids merge conflicts).
+# Remove this list together with the cleanup of those files.
+extend-exclude = [
+    "app/api/export.py",
+    "app/models/processed_document.py",
+    "app/repositories/document_repo.py",
+    "app/services/sync.py",
+    "app/sources/__init__.py",
+    "app/sources/base.py",
+    "app/sources/papierkram.py",
+    "migrations/versions/003_document_sources.py",
+    "tests/integration/test_documents.py",
+    "tests/integration/test_export.py",
+    "tests/integration/test_migrations.py",
+    "tests/integration/test_stats.py",
+    "tests/unit/test_sources.py",
+    "tests/unit/test_sync_service.py",
+]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]

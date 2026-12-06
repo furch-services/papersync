@@ -4,14 +4,16 @@ Revision ID: 001
 Revises:
 Create Date: 2025-05-30
 """
-from typing import Sequence, Union
-from alembic import op
+
+from collections.abc import Sequence
+
 import sqlalchemy as sa
+from alembic import op
 
 revision: str = "001"
-down_revision: Union[str, None] = None
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | None = None
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:
@@ -43,7 +45,12 @@ def upgrade() -> None:
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("papierkram_document_id", name="uq_papierkram_document_id"),
     )
-    op.create_index("idx_processed_papierkram_id", "processed_documents", ["papierkram_document_id"], unique=True)
+    op.create_index(
+        "idx_processed_papierkram_id",
+        "processed_documents",
+        ["papierkram_document_id"],
+        unique=True,
+    )
     op.create_table(
         "sync_state",
         sa.Column("id", sa.Integer(), nullable=False, default=1),

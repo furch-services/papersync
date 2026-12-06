@@ -1,7 +1,8 @@
 import os
 import tempfile
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
-from typing import Any, AsyncGenerator
+from typing import Any
 from unittest.mock import patch
 
 import pytest
@@ -23,12 +24,14 @@ from app.core.auth import SESSION_COOKIE, create_session_token  # noqa: E402
 from app.core.database import Base, get_db_session  # noqa: E402
 from app.main import app  # noqa: E402
 
-TEST_ENGINE = create_engine(f"sqlite:///{_tmpdir}/test.db", connect_args={"check_same_thread": False})
+TEST_ENGINE = create_engine(
+    f"sqlite:///{_tmpdir}/test.db", connect_args={"check_same_thread": False}
+)
 TestingSession = sessionmaker(autocommit=False, autoflush=False, bind=TEST_ENGINE)
 
 
 @asynccontextmanager
-async def _null_lifespan(_app: Any) -> AsyncGenerator[None, None]:
+async def _null_lifespan(_app: Any) -> AsyncGenerator[None]:
     yield
 
 
@@ -53,9 +56,11 @@ def anon_client(db):
         yield db
 
     app.dependency_overrides[get_db_session] = override_db
-    with patch.object(app.router, "lifespan_context", _null_lifespan):
-        with TestClient(app, raise_server_exceptions=True) as c:
-            yield c
+    with (
+        patch.object(app.router, "lifespan_context", _null_lifespan),
+        TestClient(app, raise_server_exceptions=True) as c,
+    ):
+        yield c
     app.dependency_overrides.clear()
 
 
@@ -65,8 +70,10 @@ def client(db):
         yield db
 
     app.dependency_overrides[get_db_session] = override_db
-    with patch.object(app.router, "lifespan_context", _null_lifespan):
-        with TestClient(app, raise_server_exceptions=True) as c:
-            c.cookies.set(SESSION_COOKIE, create_session_token())
-            yield c
+    with (
+        patch.object(app.router, "lifespan_context", _null_lifespan),
+        TestClient(app, raise_server_exceptions=True) as c,
+    ):
+        c.cookies.set(SESSION_COOKIE, create_session_token())
+        yield c
     app.dependency_overrides.clear()
