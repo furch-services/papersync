@@ -17,15 +17,15 @@ theme:
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: blue
-      accent: blue
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Dunkles Design
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: blue
-      accent: blue
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Helles Design
@@ -47,6 +47,9 @@ extra:
     - name: Deutsch
       link: /de/stable/
       lang: de
+
+extra_css:
+  - stylesheets/extra.css
 
 markdown_extensions:
   - admonition
@@ -84,5 +87,5 @@ nav:
       - Entwicklungsumgebung: developer/setup.md
       - Datenbank & Migrationen: developer/database.md
       - Dokumentquellen: developer/document-sources.md
-      - CI/CD & releases: developer/ci-cd.md
+      - CI/CD & Releases: developer/ci-cd.md
       - Mitwirken: developer/contributing.md

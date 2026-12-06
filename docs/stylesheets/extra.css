@@ -1,0 +1,54 @@
+/* PaperSync brand colours (same as the web UI, see app/templates/base.html).
+   The logo uses both dark navy and blue, so the header is light to keep it readable. */
+:root,
+[data-md-color-scheme="slate"] {
+  --ps-bg: #f4f3f0;
+  --ps-primary: #2f84ff;
+  --ps-dark: #041834;
+}
+
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: var(--ps-bg);
+  --md-primary-fg-color--light: var(--ps-bg);
+  --md-primary-fg-color--dark: var(--ps-bg);
+  --md-primary-bg-color: var(--ps-dark);
+  --md-primary-bg-color--light: rgba(4, 24, 52, 0.7);
+}
+
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: var(--ps-primary);
+  --md-accent-fg-color--transparent: rgba(47, 132, 255, 0.1);
+}
+
+/* Links and active navigation use the brand blue instead of the (light) header colour */
+[data-md-color-primary="custom"],
+[data-md-color-scheme="slate"][data-md-color-primary="custom"] {
+  --md-typeset-a-color: var(--ps-primary);
+}
+
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  color: var(--ps-primary);
+}
+
+/* Thin separator between header and page */
+.md-header,
+.md-tabs {
+  border-bottom: 1px solid rgba(4, 24, 52, 0.08);
+}
+
+/* Search field in the light header (desktop layout) */
+@media screen and (min-width: 60em) {
+  .md-search__form {
+    background-color: rgba(4, 24, 52, 0.06);
+  }
+  .md-search__form:hover {
+    background-color: rgba(4, 24, 52, 0.1);
+  }
+}
+
+/* The logo is a wide wordmark: give it more height than Material's default icon size */
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  height: 2rem;
+}
