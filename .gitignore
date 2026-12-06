@@ -58,3 +58,6 @@ site-de/
 
 # Output of scripts/render_pages.py
 rendered-html/
+
+# Local handover notes between Claude sessions
+session-handover.md

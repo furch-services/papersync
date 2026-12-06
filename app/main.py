@@ -64,11 +64,13 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
         interval = cfg.polling_interval_minutes if cfg else 5
     sched.start(interval_minutes=interval)
 
-    yield
-
-    sched.stop()
-    engine.dispose()
-    logger.info("PaperSync shut down")
+    # Cleanup must also run when the app exits with an exception (python:S9152)
+    try:
+        yield
+    finally:
+        sched.stop()
+        engine.dispose()
+        logger.info("PaperSync shut down")
 
 
 app = FastAPI(
