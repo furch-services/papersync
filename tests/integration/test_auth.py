@@ -6,8 +6,8 @@ from app.core.auth import (
     verify_session_token,
 )
 
-
 # --- Core auth unit tests ---
+
 
 def test_check_credentials_correct():
     assert check_credentials("admin", "testpassword") is True
@@ -37,6 +37,7 @@ def test_revoke_session_token_invalid_is_noop():
 
 
 # --- API login/logout tests ---
+
 
 def test_login_page_get(anon_client):
     response = anon_client.get("/login")

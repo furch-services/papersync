@@ -98,17 +98,25 @@ class PaperlessService:
     def list_tags(self) -> list[PaperlessTag]:
         response = self._client.get("/api/tags/")
         response.raise_for_status()
-        return [PaperlessTag(id=t["id"], name=t["name"]) for t in response.json().get("results", [])]
+        return [
+            PaperlessTag(id=t["id"], name=t["name"]) for t in response.json().get("results", [])
+        ]
 
     def list_document_types(self) -> list[PaperlessDocumentType]:
         response = self._client.get("/api/document_types/")
         response.raise_for_status()
-        return [PaperlessDocumentType(id=t["id"], name=t["name"]) for t in response.json().get("results", [])]
+        return [
+            PaperlessDocumentType(id=t["id"], name=t["name"])
+            for t in response.json().get("results", [])
+        ]
 
     def list_correspondents(self) -> list[PaperlessCorrespondent]:
         response = self._client.get("/api/correspondents/")
         response.raise_for_status()
-        return [PaperlessCorrespondent(id=t["id"], name=t["name"]) for t in response.json().get("results", [])]
+        return [
+            PaperlessCorrespondent(id=t["id"], name=t["name"])
+            for t in response.json().get("results", [])
+        ]
 
 
 def _build_multipart(
@@ -118,22 +126,32 @@ def _build_multipart(
     boundary = b"----PaperSyncBoundary"
     parts = []
     parts.append(
-        b'--' + boundary + b'\r\nContent-Disposition: form-data; name="document"; '
+        b"--" + boundary + b'\r\nContent-Disposition: form-data; name="document"; '
         b'filename="' + filename.encode() + b'"\r\n'
-        b'Content-Type: application/pdf\r\n\r\n' + pdf_bytes + b'\r\n'
+        b"Content-Type: application/pdf\r\n\r\n" + pdf_bytes + b"\r\n"
     )
     for key, value in data.items():
         parts.append(
-            b'--' + boundary + b'\r\nContent-Disposition: form-data; name="'
-            + key.encode() + b'"\r\n\r\n' + str(value).encode() + b'\r\n'
+            b"--"
+            + boundary
+            + b'\r\nContent-Disposition: form-data; name="'
+            + key.encode()
+            + b'"\r\n\r\n'
+            + str(value).encode()
+            + b"\r\n"
         )
     for key, value in tag_data:
         parts.append(
-            b'--' + boundary + b'\r\nContent-Disposition: form-data; name="'
-            + key.encode() + b'"\r\n\r\n' + str(value).encode() + b'\r\n'
+            b"--"
+            + boundary
+            + b'\r\nContent-Disposition: form-data; name="'
+            + key.encode()
+            + b'"\r\n\r\n'
+            + str(value).encode()
+            + b"\r\n"
         )
-    parts.append(b'--' + boundary + b'--\r\n')
-    return b''.join(parts)
+    parts.append(b"--" + boundary + b"--\r\n")
+    return b"".join(parts)
 
 
 def _multipart_content_type() -> str:

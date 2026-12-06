@@ -19,6 +19,4 @@ class AppSettings(Base):
     default_document_type: Mapped[int | None] = mapped_column(Integer, nullable=True)
     default_correspondent: Mapped[int | None] = mapped_column(Integer, nullable=True)
     sync_non_draft_only: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime, default=func.now(), onupdate=func.now()
-    )
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=func.now(), onupdate=func.now())

@@ -48,6 +48,12 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Lint and format check (Ruff)
+        run: |
+          pip install ruff==0.17.6
+          ruff check app tests migrations
+          ruff format --check app tests migrations
+
       - name: Run tests with coverage
         env:
           SECRET_KEY: ${{ secrets.SONAR_TEST_SECRET_KEY }}

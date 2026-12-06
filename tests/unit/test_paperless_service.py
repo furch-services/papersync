@@ -82,7 +82,9 @@ def test_get_task_status_empty():
 
 
 def test_list_tags():
-    mock_resp = _mock_response(json_data={"results": [{"id": 1, "name": "Rechnung"}, {"id": 2, "name": "2024"}]})
+    mock_resp = _mock_response(
+        json_data={"results": [{"id": 1, "name": "Rechnung"}, {"id": 2, "name": "2024"}]}
+    )
     with patch.object(httpx.Client, "get", return_value=mock_resp):
         svc = PaperlessService("https://paperless.example.com", "tok")
         tags = svc.list_tags()

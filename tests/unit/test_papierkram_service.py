@@ -14,12 +14,30 @@ _INVOICE_LIST_RESPONSE = {
     "total_pages": 1,
     "has_more": False,
     "entries": [
-        {"id": 1, "name": "Invoice A", "state": "open", "invoice_no": "RE-001",
-         "document_date": "2024-01-15", "total_gross": 119.0},
-        {"id": 2, "name": "Draft", "state": "draft", "invoice_no": None,
-         "document_date": "2024-01-16", "total_gross": 50.0},
-        {"id": 3, "name": "Invoice C", "state": "paid", "invoice_no": "RE-002",
-         "document_date": "2024-01-17", "total_gross": 238.0},
+        {
+            "id": 1,
+            "name": "Invoice A",
+            "state": "open",
+            "invoice_no": "RE-001",
+            "document_date": "2024-01-15",
+            "total_gross": 119.0,
+        },
+        {
+            "id": 2,
+            "name": "Draft",
+            "state": "draft",
+            "invoice_no": None,
+            "document_date": "2024-01-16",
+            "total_gross": 50.0,
+        },
+        {
+            "id": 3,
+            "name": "Invoice C",
+            "state": "paid",
+            "invoice_no": "RE-002",
+            "document_date": "2024-01-17",
+            "total_gross": 238.0,
+        },
     ],
 }
 

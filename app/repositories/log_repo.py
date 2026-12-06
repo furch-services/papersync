@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy.orm import Session
 
@@ -7,7 +7,7 @@ from app.models.sync_log import SyncLog
 
 def write_log(db: Session, level: str, source: str, message: str) -> SyncLog:
     entry = SyncLog(
-        timestamp=datetime.now(timezone.utc),
+        timestamp=datetime.now(UTC),
         level=level.upper(),
         source=source,
         message=message,
@@ -30,5 +30,7 @@ def get_logs(
     if search:
         q = q.filter(SyncLog.message.ilike(f"%{search}%"))
     total = q.count()
-    items = q.order_by(SyncLog.timestamp.desc()).offset((page - 1) * page_size).limit(page_size).all()
+    items = (
+        q.order_by(SyncLog.timestamp.desc()).offset((page - 1) * page_size).limit(page_size).all()
+    )
     return items, total

@@ -76,8 +76,10 @@ def test_sync_job_success():
     def mock_get_db():
         yield mock_db
 
-    with patch("app.scheduler.scheduler.get_db", mock_get_db), \
-         patch("app.scheduler.scheduler.SyncService") as mock_svc:
+    with (
+        patch("app.scheduler.scheduler.get_db", mock_get_db),
+        patch("app.scheduler.scheduler.SyncService") as mock_svc,
+    ):
         mock_svc.return_value.run_sync.return_value = mock_result
         scheduler._sync_job()
 
@@ -88,10 +90,12 @@ def test_sync_job_handles_exception():
     @contextmanager
     def failing_get_db():
         raise Exception("DB unavailable")
-        yield  # noqa: unreachable — required for @contextmanager
+        yield  # unreachable, but required for @contextmanager
 
-    with patch("app.scheduler.scheduler.get_db", failing_get_db), \
-         patch("app.scheduler.scheduler.logger") as mock_logger:
+    with (
+        patch("app.scheduler.scheduler.get_db", failing_get_db),
+        patch("app.scheduler.scheduler.logger") as mock_logger,
+    ):
         scheduler._sync_job()  # must not raise
 
     mock_logger.error.assert_called_once()

@@ -1,10 +1,9 @@
 import hmac
 import secrets
-from typing import Set
 
 from argon2 import PasswordHasher
-from argon2.exceptions import VerifyMismatchError, VerificationError, InvalidHashError
-from itsdangerous import URLSafeTimedSerializer, BadSignature
+from argon2.exceptions import InvalidHashError, VerificationError, VerifyMismatchError
+from itsdangerous import BadSignature, URLSafeTimedSerializer
 
 from app.core.config import settings
 
@@ -12,7 +11,7 @@ SESSION_COOKIE = "ps_session"
 SESSION_TTL = 8 * 60 * 60  # 8 hours
 
 _serializer = URLSafeTimedSerializer(settings.SECRET_KEY, salt="auth-session")
-_revoked_jtis: Set[str] = set()
+_revoked_jtis: set[str] = set()
 
 _ph = PasswordHasher()
 _password_hash = _ph.hash(settings.APP_PASSWORD)
