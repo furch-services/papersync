@@ -51,8 +51,6 @@ jobs:
             -q
 
       - name: SonarQube Scan (branch)
-        # TODO: remove once the SonarQube server is reachable again (currently HTTP 404)
-        continue-on-error: true
         if: github.event_name == 'push'
         uses: sonarsource/sonarqube-scan-action@v6
         env:
@@ -63,8 +61,6 @@ jobs:
             -Dsonar.branch.name=${{ github.ref_name }}
 
       - name: SonarQube Scan (pull request)
-        # TODO: remove once the SonarQube server is reachable again (currently HTTP 404)
-        continue-on-error: true
         if: github.event_name == 'pull_request'
         uses: sonarsource/sonarqube-scan-action@v6
         env:
