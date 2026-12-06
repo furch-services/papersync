@@ -1,0 +1,88 @@
+# German documentation. Keep in sync with mkdocs.yml (same pages, same structure).
+site_name: PaperSync
+site_description: Selbst gehosteter Sync von Papierkram-Rechnungen nach Paperless-ngx
+site_url: https://papersync.readthedocs.io/de/latest/
+docs_dir: docs-de
+site_dir: site-de
+repo_url: https://github.com/furch-services/papersync
+repo_name: furch-services/papersync
+edit_uri: edit/main/docs-de/
+copyright: Copyright &copy; Furch Services — AGPL-3.0
+
+theme:
+  name: material
+  language: de
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: Dunkles Design
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue
+      accent: blue
+      toggle:
+        icon: material/brightness-4
+        name: Helles Design
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+
+extra:
+  alternate:
+    - name: English
+      link: /en/latest/
+      lang: en
+    - name: Deutsch
+      link: /de/latest/
+      lang: de
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+
+nav:
+  - Start: index.md
+  - Anwenderhandbuch:
+      - Erste Schritte: user/getting-started.md
+      - Dashboard: user/dashboard.md
+      - Dokumente & CSV-Export: user/documents.md
+      - Logs: user/logs.md
+      - Häufige Fragen: user/faq.md
+  - Administratorhandbuch:
+      - Installation: admin/installation.md
+      - Konfiguration: admin/configuration.md
+      - Reverse Proxy: admin/reverse-proxy.md
+      - Sicherheit: admin/security.md
+      - Webhook: admin/webhook.md
+      - Betrieb: admin/operations.md
+      - Fehlerbehebung: admin/troubleshooting.md
+  - Entwicklerhandbuch:
+      - Architektur: developer/architecture.md
+      - Entwicklungsumgebung: developer/setup.md
+      - Datenbank & Migrationen: developer/database.md
+      - Dokumentquellen: developer/document-sources.md
+      - CI/CD & releases: developer/ci-cd.md
+      - Mitwirken: developer/contributing.md

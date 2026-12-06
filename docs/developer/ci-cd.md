@@ -10,7 +10,8 @@ All automation runs on GitHub Actions in `.github/workflows/build.yml`.
 | **Build and Publish Container** | after the scan | Builds the image; on pushes it pushes to `ghcr.io/furch-services/papersync` and smoke-tests the image built in this run |
 | **Create GitHub Release** | tags `v*` | Creates the GitHub release |
 
-Pull requests build the image but don't push it.
+Pull requests build the image but don't push it. The `docs.yml` workflow builds both
+language versions of the documentation with `--strict`.
 
 ### Image tags
 
@@ -45,4 +46,5 @@ base image is pinned to 3.13; only patch updates are proposed.
     git push origin v1.1.0
     ```
 
-The image gets the version tags, and the GitHub release is created.
+The image gets the version tags, and the GitHub release is created. A release tag that
+doesn't match the version in `app/__init__.py` makes CI fail.

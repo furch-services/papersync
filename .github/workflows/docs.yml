@@ -6,7 +6,9 @@ on:
       - main
     paths:
       - "docs/**"
+      - "docs-de/**"
       - "mkdocs.yml"
+      - "mkdocs.de.yml"
       - ".readthedocs.yaml"
       - ".github/workflows/docs.yml"
   pull_request:
@@ -14,7 +16,9 @@ on:
       - main
     paths:
       - "docs/**"
+      - "docs-de/**"
       - "mkdocs.yml"
+      - "mkdocs.de.yml"
       - ".readthedocs.yaml"
       - ".github/workflows/docs.yml"
 
@@ -34,10 +38,18 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: Check both languages have the same pages
+        run: diff <(cd docs && find . -name '*.md' | sort) <(cd docs-de && find . -name '*.md' | sort)
+
       - name: Install MkDocs
         run: pip install -r docs/requirements.txt
 
-      - name: Build (strict)
+      - name: Build English (strict)
         env:
           NO_MKDOCS_2_WARNING: "1"
         run: mkdocs build --strict
+
+      - name: Build German (strict)
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+        run: mkdocs build --strict -f mkdocs.de.yml

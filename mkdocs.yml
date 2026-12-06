@@ -35,6 +35,15 @@ theme:
     - content.code.copy
     - content.action.edit
 
+extra:
+  alternate:
+    - name: English
+      link: /en/latest/
+      lang: en
+    - name: Deutsch
+      link: /de/latest/
+      lang: de
+
 markdown_extensions:
   - admonition
   - attr_list
