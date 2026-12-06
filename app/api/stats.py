@@ -1,5 +1,5 @@
 import re
-from datetime import date, timedelta
+from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
 from fastapi import APIRouter, Depends
@@ -28,7 +28,8 @@ class StatsResponse(BaseModel):
 
 
 def build_stats(db: Session) -> StatsResponse:
-    today = date.today()
+    # Upload timestamps are stored in UTC, so build the day labels in UTC as well
+    today = datetime.now(UTC).date()
     days = 14
 
     daily = document_repo.get_daily_upload_counts(db, days=days)
