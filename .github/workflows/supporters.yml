@@ -1,0 +1,57 @@
+---
+name: Update supporter count
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"  # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    name: Update supporter count in README
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Count supporters
+        env:
+          BMC_TOKEN: ${{ secrets.BMC_TOKEN }}
+        run: |
+          if [ -z "$BMC_TOKEN" ]; then
+            echo "::warning::BMC_TOKEN secret not set, skipping"
+            exit 0
+          fi
+          python scripts/update_supporters.py README.md
+
+      - name: Open pull request if the count changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet README.md; then
+            echo "Supporter count unchanged"
+            exit 0
+          fi
+          BRANCH=chore/update-supporter-count
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git commit -am "docs: update supporter count"
+          git push --force origin "$BRANCH"
+          OPEN=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')
+          if [ -z "$OPEN" ]; then
+            gh pr create --base main --head "$BRANCH" \
+              --title "docs: update supporter count" \
+              --body "Weekly Buy Me a Coffee supporter count in the README (count only, no names)."
+          fi
