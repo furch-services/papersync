@@ -14,7 +14,7 @@ def test_health_endpoint(client):
     assert body["status"] == "ok"
     assert body["database"] == "ok"
     assert body["last_sync_status"] == "never"
-    assert body["version"] == "1.0.0"
+    assert body["version"] == __version__
 
 
 def test_settings_page_loads(client):
