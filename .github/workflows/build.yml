@@ -123,13 +123,15 @@ jobs:
       - name: Validate build
         if: github.event_name != 'pull_request'
         run: |
-          docker pull ${{ env.REGISTRY }}/${{ env.REGISTRY_OWNER }}/${{ env.IMAGE_NAME }}:latest
+          # Validate the image built in this run (short-sha tag from metadata-action), not whatever :latest is
+          IMAGE="${{ env.REGISTRY }}/${{ env.REGISTRY_OWNER }}/${{ env.IMAGE_NAME }}:sha-${GITHUB_SHA::7}"
+          docker pull "$IMAGE"
           docker run --rm \
             --entrypoint python \
             -e SECRET_KEY="$(python3 -c 'import secrets,base64; print(base64.urlsafe_b64encode(secrets.token_bytes(32)).decode())')" \
             -e DATABASE_URL="sqlite:////tmp/test.db" \
             -e APP_PASSWORD="validate" \
-            ${{ env.REGISTRY }}/${{ env.REGISTRY_OWNER }}/${{ env.IMAGE_NAME }}:latest \
+            "$IMAGE" \
             -c "from app.main import app; print('Build validation OK')"
 
   release:
