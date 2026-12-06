@@ -7,8 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-06
+
+### Added
+- Dashboard statistics: totals for uploaded, skipped, failed and permanently failed documents and a 14-day upload chart (#5)
+- Documents page (`/documents`): paginated list of all processed documents with status, live search by invoice number and a direct link to each document in Paperless-ngx (#6)
+- CSV export of the full sync history (`/api/export/sync-history.csv`, "Export CSV" button on the documents page), formatted for German spreadsheet apps (#7)
+- Documentation for users, administrators and developers in English and German at https://docs.papersync.furch-services.de (#46)
+
 ### Changed
 - Docker image tag `latest` now points to the newest release only; the `main` branch is published as `edge`. Users on `latest` (including the Unraid template) get changes and database migrations with the next release.
+- Unauthenticated requests to `/api/*` return `401` instead of redirecting to `/login`; pages still redirect
+- Dependencies updated: uvicorn 0.55.0, httpx 0.29.0, pydantic-settings 2.16.4, argon2-cffi 25.1.0, tenacity 9.2.1, pytest 9.2.0
+- CI checks code style with Ruff; the release tag must match the app version
+
+### Fixed
+- `/health` and the API docs reported version 1.0.0 instead of the installed version
+- Logs page: searches containing `&` or `#` broke when changing pages
+- Build validation in CI checked the `latest` image instead of the image built in the run
+
+### Security
+- Updated `cryptography` 49.0.0 → 51.0.0: fixes CVE-2026-69247 (Bleichenbacher oracle in PKCS#7 decryption). PaperSync doesn't use the affected function, but the vulnerable version is no longer shipped
+- Subresource Integrity hashes for all CDN assets (Bootstrap, Bootstrap Icons, HTMX, Chart.js)
 
 ## [1.0.2] - 2026-07-08
 
