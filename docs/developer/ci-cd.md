@@ -16,9 +16,13 @@ Pull requests build the image but don't push it.
 
 | Tag | Set for |
 |---|---|
-| `latest` | pushes to `main` |
-| `sha-<short sha>` | every pushed build |
+| `latest` | release tags `vX.Y.Z` |
 | `X.Y.Z`, `X.Y` | release tags `vX.Y.Z` |
+| `edge` | pushes to `main` |
+| `sha-<short sha>` | every pushed build |
+
+Merging to `main` doesn't reach users on `latest` (e.g. the Unraid template); they get
+changes, including database migrations, only with the next release.
 
 ## Quality gate
 
