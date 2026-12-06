@@ -55,3 +55,6 @@ brag-output/
 # MkDocs build output
 site/
 site-de/
+
+# Output of scripts/render_pages.py
+rendered-html/

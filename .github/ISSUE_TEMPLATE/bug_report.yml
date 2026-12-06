@@ -1,3 +1,4 @@
+---
 name: Bug Report
 description: Something isn't working as expected.
 labels: ["bug"]
@@ -5,7 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Before filing a bug, please check the [troubleshooting guide](https://docs.papersync.furch-services.de/en/stable/admin/troubleshooting/) and search existing issues.
+        Before filing a bug, please check the troubleshooting guide and search existing issues:
+        <https://docs.papersync.furch-services.de/en/stable/admin/troubleshooting/>
 
   - type: input
     id: version
@@ -46,7 +48,9 @@ body:
     id: logs
     attributes:
       label: Relevant log output
-      description: Paste relevant lines from the container logs. **Redact any API keys or credentials.**
+      description: >-
+        Paste relevant lines from the container logs.
+        **Redact any API keys or credentials.**
       render: text
 
   - type: input

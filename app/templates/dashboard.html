@@ -5,14 +5,14 @@
   <h1 class="h3 mb-0">Dashboard</h1>
   <div class="d-flex gap-2">
     <form method="post" action="/sync/test"
-          hx-post="/sync/test" hx-target="#dry-run-result" hx-swap="innerHTML">
+          data-hx-post="/sync/test" data-hx-target="#dry-run-result" data-hx-swap="innerHTML">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <button type="submit" class="btn btn-outline-secondary">
         <i class="bi bi-eye"></i> Testlauf
       </button>
     </form>
     <form method="post" action="/sync/run"
-          hx-post="/sync/run" hx-target="#sync-feedback" hx-swap="innerHTML">
+          data-hx-post="/sync/run" data-hx-target="#sync-feedback" data-hx-swap="innerHTML">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
       <button type="submit" class="btn btn-primary">
         <i class="bi bi-arrow-repeat"></i> Jetzt synchronisieren
@@ -122,7 +122,9 @@
     <i class="bi bi-bar-chart-line me-1"></i>Uploads — letzte 14 Tage
   </div>
   <div class="card-body">
-    <canvas id="activityChart" style="max-height: 220px;"></canvas>
+    <canvas id="activityChart" class="activity-chart"
+            data-labels="{{ stats.labels | tojson | forceescape }}"
+            data-uploads="{{ stats.uploads_per_day | tojson | forceescape }}"></canvas>
   </div>
 </div>
 
@@ -132,41 +134,14 @@
     <a href="/logs" class="btn btn-sm btn-outline-secondary">Alle anzeigen</a>
   </div>
   <div class="card-body p-0"
-       hx-get="/dashboard/logs"
-       hx-trigger="every 30s"
-       hx-swap="innerHTML">
+       data-hx-get="/dashboard/logs"
+       data-hx-trigger="every 30s"
+       data-hx-swap="innerHTML">
     {% include "_dashboard_logs.html" %}
   </div>
 </div>
 {% endblock %}
 
 {% block scripts %}
-<script>
-(function () {
-  const labels = {{ stats.labels | tojson }};
-  const data = {{ stats.uploads_per_day | tojson }};
-  const ctx = document.getElementById('activityChart');
-  if (!ctx) return;
-  new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: labels,
-      datasets: [{
-        data: data,
-        backgroundColor: '#2f84ff',
-        borderRadius: 4,
-        borderSkipped: false,
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: true,
-      plugins: { legend: { display: false } },
-      scales: {
-        y: { beginAtZero: true, ticks: { stepSize: 1, precision: 0 } }
-      }
-    }
-  });
-})();
-</script>
+<script src="/static/js/dashboard.js"></script>
 {% endblock %}

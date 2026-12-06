@@ -50,6 +50,27 @@ ruff format app tests migrations
 
 CI runs `ruff check` and `ruff format --check` and fails on findings.
 
+## Other linters
+
+CI also runs these (workflow `lint.yml`); all of them pass on `main`:
+
+| Tool | Checks | Command |
+| --- | --- | --- |
+| yamllint | YAML | `uvx yamllint .` |
+| hadolint | Dockerfile | `hadolint Dockerfile` |
+| djlint | Jinja templates | `uvx djlint . --lint` |
+| pymarkdown | Markdown | `uvx --from pymarkdownlnt pymarkdown scan --recurse --respect-gitignore .` |
+| Biome | JavaScript, CSS, HTML, SVG | `npx @biomejs/biome lint .` |
+| Nu HTML Checker | rendered pages | see below |
+
+The Jinja templates aren't complete HTML documents (layouts, partials, template
+expressions), so the HTML validator checks the rendered pages instead:
+
+```bash
+python scripts/render_pages.py rendered-html
+npx vnu-jar rendered-html/*.html
+```
+
 Markdown files are checked with markdownlint (rules in `.markdownlint-cli2.jsonc`):
 
 ```bash

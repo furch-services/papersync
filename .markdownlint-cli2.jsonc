@@ -8,7 +8,9 @@
     // Keep a Changelog repeats "Added", "Changed", ... under every release
     "MD024": { "siblings_only": true },
     // Centered logo in README and Material grid cards in the docs
-    "MD033": { "allowed_elements": ["div", "img", "p", "em"] }
+    "MD033": { "allowed_elements": ["div", "img", "p", "em"] },
+    // README starts with the centered logo, the PR template with sections
+    "MD041": false
   },
   "globs": ["**/*.md"],
   // Untracked local files and third-party content

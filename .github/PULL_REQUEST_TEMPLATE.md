@@ -1,4 +1,3 @@
-<!-- markdownlint-disable-file MD041 -- PR descriptions start with sections, not a title -->
 ## Summary
 
 <!-- What does this PR do and why? Link the related issue if applicable. Closes #... -->

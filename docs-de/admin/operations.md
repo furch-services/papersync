@@ -5,7 +5,7 @@
 `GET /health` braucht keine Anmeldung und liefert:
 
 ```json
-{"status": "ok", "database": "ok", "last_sync_at": null, "last_sync_status": "never", "version": "1.1.2"}
+{"status": "ok", "database": "ok", "last_sync_at": null, "last_sync_status": "never", "version": "1.1.3"}
 ```
 
 Der Docker-Healthcheck im [Compose-Beispiel](installation.md#4-docker-composeyml-anlegen)

@@ -1,3 +1,4 @@
+---
 site_name: PaperSync
 site_description: Self-hosted sync of Papierkram invoices to Paperless-ngx
 site_url: https://docs.papersync.furch-services.de/
@@ -61,6 +62,9 @@ markdown_extensions:
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
 
 nav:
   - Home: index.md

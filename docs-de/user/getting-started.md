@@ -15,19 +15,26 @@ Sie sich mit dem dort festgelegten Benutzernamen und Passwort an (`APP_USERNAME`
 ## Ersteinrichtung
 
 PaperSync braucht Zugriff auf Papierkram und auf Paperless-ngx. Öffnen Sie **Einstellungen**
-in der Seitenleiste:
+in der Seitenleiste und füllen Sie die drei Bereiche aus.
 
-1. **Papierkram**
-    - *API URL*: Ihre Papierkram-Adresse, z. B. `https://meinunternehmen.papierkram.de`
-    - *API Key*: in Papierkram unter **Einstellungen → API** (`/einstellungen/api`) erstellen
-2. **Paperless-ngx**
-    - *Base URL*: die Adresse Ihrer Paperless-ngx-Instanz, z. B. `https://dms.example.com`
-    - *API Token*: in Paperless-ngx in Ihrem Benutzerprofil erstellen
-3. **Sync-Optionen**
-    - *Polling-Intervall*: wie oft PaperSync nach neuen Rechnungen sucht, in Minuten
-    - *Standard-Tags*: Paperless-Tag-IDs als JSON-Array, z. B. `[5, 12]`
-    - *Standard-Dokumententyp* / *Standard-Korrespondent*: Paperless-IDs, die jedem Upload
-      zugewiesen werden
+### Papierkram
+
+- *API URL*: Ihre Papierkram-Adresse, z. B. `https://meinunternehmen.papierkram.de`
+- *API Key*: in Papierkram unter **Einstellungen → API** (`/einstellungen/api`) erstellen
+
+### Paperless-ngx
+
+- *Base URL*: die Adresse Ihrer Paperless-ngx-Instanz, z. B. `https://dms.example.com`
+- *API Token*: in Paperless-ngx in Ihrem Benutzerprofil erstellen
+
+### Sync-Optionen
+
+- *Polling-Intervall*: wie oft PaperSync nach neuen Rechnungen sucht, in Minuten
+- *Standard-Tags*: Paperless-Tag-IDs als JSON-Array, z. B. `[5, 12]`
+- *Standard-Dokumententyp* / *Standard-Korrespondent*: Paperless-IDs, die jedem Upload
+  zugewiesen werden
+
+### Speichern
 
 Klicken Sie auf **Speichern**. API-Schlüssel werden verschlüsselt gespeichert. Um einen
 vorhandenen Schlüssel zu behalten, lassen Sie das Feld beim erneuten Speichern leer.

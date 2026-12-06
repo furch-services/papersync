@@ -1,4 +1,3 @@
-<!-- markdownlint-disable-next-line MD041 -- centered logo instead of a heading -->
 <div align="center">
   <img src="app/static/img/logo.svg" alt="PaperSync" width="300">
   <p><em>Your invoices, filed automatically.</em></p>

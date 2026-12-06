@@ -1,3 +1,4 @@
+---
 name: Feature Request
 description: Suggest an improvement or new feature.
 labels: ["enhancement"]
@@ -33,7 +34,9 @@ body:
     id: constraints
     attributes:
       label: Architecture fit
-      description: PaperSync intentionally avoids additional infrastructure. Please confirm your proposal fits within these constraints.
+      description: >-
+        PaperSync intentionally avoids additional infrastructure.
+        Please confirm your proposal fits within these constraints.
       options:
         - label: Does not require Redis, RabbitMQ, Celery, PostgreSQL, React, Vue, or Node.js
           required: true

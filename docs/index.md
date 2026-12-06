@@ -20,19 +20,19 @@ self-hosted container: no separate workers, no message queues, no external datab
 
 <div class="grid cards" markdown>
 
-- **I use PaperSync**
+- :material-account-outline: **I use PaperSync**
 
     Log in, check the sync status, find documents and export them.
 
     [User guide](user/getting-started.md)
 
-- **I run PaperSync**
+- :material-server-outline: **I run PaperSync**
 
     Install, configure, put it behind a reverse proxy, back it up.
 
     [Administrator guide](admin/installation.md)
 
-- **I want to contribute**
+- :material-code-braces: **I want to contribute**
 
     Architecture, local setup, tests, migrations and the release process.
 
