@@ -1,7 +1,7 @@
 # German documentation. Keep in sync with mkdocs.yml (same pages, same structure).
 site_name: PaperSync
 site_description: Selbst gehosteter Sync von Papierkram-Rechnungen nach Paperless-ngx
-site_url: https://docs.papersync.furch-services.de/de/latest/
+site_url: https://docs.papersync.furch-services.de/de/stable/
 docs_dir: docs-de
 site_dir: site-de
 repo_url: https://github.com/furch-services/papersync
@@ -42,10 +42,10 @@ theme:
 extra:
   alternate:
     - name: English
-      link: /en/latest/
+      link: /en/stable/
       lang: en
     - name: Deutsch
-      link: /de/latest/
+      link: /de/stable/
       lang: de
 
 markdown_extensions:

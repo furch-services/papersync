@@ -38,10 +38,10 @@ theme:
 extra:
   alternate:
     - name: English
-      link: /en/latest/
+      link: /en/stable/
       lang: en
     - name: Deutsch
-      link: /de/latest/
+      link: /de/stable/
       lang: de
 
 markdown_extensions:

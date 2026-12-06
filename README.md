@@ -16,11 +16,11 @@ Automatically syncs sent invoices from [Papierkram](https://www.papierkram.de) t
 
 **Full documentation: [docs.papersync.furch-services.de](https://docs.papersync.furch-services.de/)**
 
-Auch auf Deutsch: [Deutsche Dokumentation](https://docs.papersync.furch-services.de/de/latest/)
+Auch auf Deutsch: [Deutsche Dokumentation](https://docs.papersync.furch-services.de/de/stable/)
 
-- [User guide](https://docs.papersync.furch-services.de/en/latest/user/getting-started/): dashboard, documents, CSV export, logs
-- [Administrator guide](https://docs.papersync.furch-services.de/en/latest/admin/installation/): installation, configuration, reverse proxy, security, backup
-- [Developer guide](https://docs.papersync.furch-services.de/en/latest/developer/architecture/): architecture, local setup, tests, releases
+- [User guide](https://docs.papersync.furch-services.de/en/stable/user/getting-started/): dashboard, documents, CSV export, logs
+- [Administrator guide](https://docs.papersync.furch-services.de/en/stable/admin/installation/): installation, configuration, reverse proxy, security, backup
+- [Developer guide](https://docs.papersync.furch-services.de/en/stable/developer/architecture/): architecture, local setup, tests, releases
 
 ## What it does
 
@@ -68,15 +68,15 @@ docker compose up -d
 ```
 
 PaperSync listens on port `8000` inside the network. Put it behind your reverse proxy
-([guide](https://docs.papersync.furch-services.de/en/latest/admin/reverse-proxy/)), log in and enter
+([guide](https://docs.papersync.furch-services.de/en/stable/admin/reverse-proxy/)), log in and enter
 your Papierkram and Paperless-ngx credentials under **Einstellungen**.
 
 On **Unraid**, install PaperSync from Community Applications
-([details](https://docs.papersync.furch-services.de/en/latest/admin/installation/#unraid)).
+([details](https://docs.papersync.furch-services.de/en/stable/admin/installation/#unraid)).
 
 ## Contributing
 
-Contributions are welcome. See the [developer guide](https://docs.papersync.furch-services.de/en/latest/developer/architecture/) and read these before opening a PR:
+Contributions are welcome. See the [developer guide](https://docs.papersync.furch-services.de/en/stable/developer/architecture/) and read these before opening a PR:
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) — dev setup, architecture constraints, PR process
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — community standards
