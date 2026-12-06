@@ -6,11 +6,13 @@ PaperSync ships as one Docker image: `ghcr.io/furch-services/papersync`.
 
 | Tag | Content |
 |---|---|
-| `latest` | Current state of the `main` branch |
-| `X.Y.Z`, `X.Y` | Release versions, e.g. `1.0.2` |
+| `latest` | Newest release (recommended) |
+| `X.Y.Z`, `X.Y` | A specific release, e.g. `1.0.2` |
+| `edge` | Current state of the `main` branch: unreleased changes, may include database migrations |
 | `sha-<commit>` | A specific build |
 
-Pin a release tag if you want to control when you upgrade.
+`latest` only changes when a new version is released. Pin `X.Y.Z` if you want to decide
+yourself when to upgrade. Use `edge` only for testing.
 
 ## Docker Compose
 
