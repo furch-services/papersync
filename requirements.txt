@@ -20,7 +20,7 @@ argon2-cffi==25.1.0
 
 # Templates & forms
 jinja2==3.1.6
-python-multipart==0.0.32
+python-multipart==0.0.34
 
 # Configuration
 pydantic-settings==2.16.4
