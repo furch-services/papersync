@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-06
+
+### Changed
+
+- All Markdown files (README, docs, changelog, contributing and security guides) pass markdownlint;
+  CI checks Markdown on every change
+
+No changes to the application itself.
+
 ## [1.1.1] - 2026-12-06
 
 ### Changed

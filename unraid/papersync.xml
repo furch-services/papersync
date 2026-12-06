@@ -17,8 +17,14 @@
     Single container — no external dependencies, no message queues.
   </Overview>
   <Beta>false</Beta>
-  <Version>1.1.1</Version>
+  <Version>1.1.2</Version>
   <Changes>
+    [h3]v1.1.2 (2026-12-06)[/h3]
+    [b]Changed[/b]
+    [ul]
+    [li]Documentation formatting (markdownlint); no changes to the application[/li]
+    [/ul]
+
     [h3]v1.1.1 (2026-12-06)[/h3]
     [b]Changed[/b]
     [ul]

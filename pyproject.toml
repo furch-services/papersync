@@ -1,6 +1,6 @@
 [project]
 name = "papersync"
-version = "1.1.1"
+version = "1.1.2"
 description = "Synchronizes Papierkram invoices to Paperless-ngx"
 requires-python = ">=3.13"
 
