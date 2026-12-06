@@ -17,6 +17,10 @@ updates:
     labels:
       - "dependencies"
       - "docker"
+    ignore:
+      # Python is pinned to 3.13 (see CLAUDE.md); only accept patch updates of the base image
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
