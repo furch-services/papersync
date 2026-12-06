@@ -39,7 +39,8 @@ base image is pinned to 3.13; only patch updates are proposed.
 ## Releasing
 
 1. Update the version in `app/__init__.py` and `pyproject.toml`.
-2. Add the release to `CHANGELOG.md` and the `<Changes>` in `unraid/papersync.xml`.
+2. Add the release to `CHANGELOG.md`, its German translation `docs-de/changelog.md` (a test
+   checks both) and the `<Changes>` in `unraid/papersync.xml`.
 3. Merge to `main`, then tag and push:
 
     ```bash

@@ -7,10 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-06
+
+### Fixed
+
+- Accessibility: every form field on the login and settings pages has a linked label; the login
+  page no longer moves focus automatically and supports password managers (`autocomplete`)
+- Logo and favicon carry a title for screen readers
+- The documents search uses the semantic `<search>` element
+
 ### Changed
 
+- Dashboard chart script moved from the template to `app/static/js/dashboard.js`; HTMX attributes
+  use the valid `data-hx-*` form, so all rendered pages pass the Nu HTML Checker
+- Inline styles replaced by CSS classes; no `!important`
+- Docker base image pinned to Debian trixie (`python:3.13-slim-trixie`) and `gosu` to 1.17;
+  healthcheck in exec form
+- `.env.example` documents `LOG_FILE`
+- CI lints YAML (yamllint), the Dockerfile (hadolint), Jinja templates (djlint), Markdown
+  (pymarkdown), JavaScript/CSS/HTML/SVG (Biome) and validates the rendered pages
 - Release pipeline triggers the Read the Docs build of the release docs itself (version sync,
   activation, `stable` rebuild), so docs no longer depend on Read the Docs receiving the tag webhook
+- Changelog in English and German in the documentation
 
 ## [1.1.2] - 2026-12-06
 

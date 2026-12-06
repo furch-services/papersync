@@ -1,0 +1,15 @@
+---
+# YAML style rules. Run locally with: uvx yamllint .
+extends: default
+
+ignore-from-file: .gitignore
+
+rules:
+  # Same limit as Python (Ruff) and Markdown
+  line-length:
+    max: 100
+    allow-non-breakable-words: true
+    allow-non-breakable-inline-mappings: true
+  # GitHub Actions uses the key "on", which YAML 1.1 would read as a boolean
+  truthy:
+    check-keys: false

@@ -1,0 +1,69 @@
+---
+name: Lint
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint YAML, Dockerfile, templates, Markdown and JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Python linters
+        run: pip install yamllint==1.38.0 djlint==1.54.5 pymarkdownlnt==0.9.42
+
+      - name: YAML (yamllint)
+        run: yamllint .
+
+      - name: Jinja templates (djlint)
+        run: djlint . --lint
+
+      - name: Markdown (pymarkdown)
+        run: pymarkdown scan --recurse --respect-gitignore .
+
+      - name: Dockerfile (hadolint)
+        run: docker run --rm -i hadolint/hadolint:v2.15.1 < Dockerfile
+
+      - name: JavaScript, CSS, HTML, SVG (Biome)
+        run: npx --yes @biomejs/biome@2.6.10 lint .
+
+  html:
+    name: Validate rendered HTML
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Render pages
+        run: python scripts/render_pages.py rendered-html
+
+      - name: Validate (Nu HTML Checker)
+        run: npx --yes vnu-jar@26.11.28 --also-check-svg rendered-html/*.html app/static/img/*.svg
+
+      - name: Lint rendered pages (Biome)
+        # rendered-html/ is gitignored, so Biome must not apply .gitignore here
+        run: npx --yes @biomejs/biome@2.6.10 lint --vcs-use-ignore-file=false rendered-html

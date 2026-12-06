@@ -20,19 +20,19 @@ selbst gehosteter Container: keine separaten Worker, keine Message Queues, keine
 
 <div class="grid cards" markdown>
 
-- **Ich nutze PaperSync**
+- :material-account-outline: **Ich nutze PaperSync**
 
     Anmelden, Sync-Status prüfen, Dokumente finden und exportieren.
 
     [Anwenderhandbuch](user/getting-started.md)
 
-- **Ich betreibe PaperSync**
+- :material-server-outline: **Ich betreibe PaperSync**
 
     Installieren, konfigurieren, hinter einen Reverse Proxy stellen, sichern.
 
     [Administratorhandbuch](admin/installation.md)
 
-- **Ich möchte mitentwickeln**
+- :material-code-braces: **Ich möchte mitentwickeln**
 
     Architektur, lokale Einrichtung, Tests, Migrationen und Release-Prozess.
 

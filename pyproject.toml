@@ -1,6 +1,6 @@
 [project]
 name = "papersync"
-version = "1.1.2"
+version = "1.1.3"
 description = "Synchronizes Papierkram invoices to Paperless-ngx"
 requires-python = ">=3.13"
 
@@ -42,3 +42,25 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+
+# Markdown (pymarkdown): same rules as .markdownlint-cli2.jsonc
+[tool.pymarkdown]
+# Recognise GitHub-style tables (otherwise they count as long paragraph lines)
+extensions.markdown-tables.enabled = true
+plugins.md013.line_length = 100
+plugins.md013.code_blocks = false
+plugins.md013.tables = false
+plugins.md013.heading_line_length = 100
+plugins.md024.siblings_only = true
+plugins.md033.allowed_elements = "!--,div,img,p,em"
+# README starts with the centered logo, the PR template with sections
+plugins.md041.enabled = false
+
+# Jinja templates (djlint)
+[tool.djlint]
+profile = "jinja"
+use_gitignore = true
+# J004/J018 (use url_for for links and static files) come from Flask. PaperSync keeps
+# root-relative paths on purpose: url_for() builds absolute URLs from the request, which
+# breaks (mixed content) when a reverse proxy doesn't forward the scheme correctly.
+ignore = "J004,J018"

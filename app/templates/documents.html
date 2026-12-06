@@ -10,19 +10,21 @@
 
 <div class="card mb-3">
   <div class="card-body py-2">
-    <form method="get" action="/documents" class="row g-2 align-items-center" role="search">
-      <div class="col-auto">
-        <label for="document-search" class="visually-hidden">Rechnungsnummer suchen</label>
-        <input type="search" id="document-search" name="search" class="form-control form-control-sm"
-               placeholder="Rechnungsnr. suchen…" value="{{ search }}" maxlength="100" autocomplete="off"
-               hx-get="/documents" hx-trigger="input changed delay:300ms, search"
-               hx-target="#documents-table" hx-swap="innerHTML" hx-push-url="true">
-      </div>
-      <div class="col-auto">
-        <button type="submit" class="btn btn-sm btn-outline-primary">Suchen</button>
-        <a href="/documents" class="btn btn-sm btn-outline-secondary ms-1">Zurücksetzen</a>
-      </div>
-    </form>
+    <search>
+      <form method="get" action="/documents" class="row g-2 align-items-center">
+        <div class="col-auto">
+          <label for="document-search" class="visually-hidden">Rechnungsnummer suchen</label>
+          <input type="search" id="document-search" name="search" class="form-control form-control-sm"
+                 placeholder="Rechnungsnr. suchen…" value="{{ search }}" maxlength="100" autocomplete="off"
+                 data-hx-get="/documents" data-hx-trigger="input changed delay:300ms, search"
+                 data-hx-target="#documents-table" data-hx-swap="innerHTML" data-hx-push-url="true">
+        </div>
+        <div class="col-auto">
+          <button type="submit" class="btn btn-sm btn-outline-primary">Suchen</button>
+          <a href="/documents" class="btn btn-sm btn-outline-secondary ms-1">Zurücksetzen</a>
+        </div>
+      </form>
+    </search>
   </div>
 </div>
 

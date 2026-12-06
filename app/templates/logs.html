@@ -13,7 +13,7 @@
         <select name="level" class="form-select form-select-sm">
           <option value="">Alle Level</option>
           {% for l in levels %}
-          <option value="{{ l }}" {% if level_filter == l %}selected{% endif %}>{{ l }}</option>
+          {% if level_filter == l %}<option value="{{ l }}" selected>{{ l }}</option>{% else %}<option value="{{ l }}">{{ l }}</option>{% endif %}
           {% endfor %}
         </select>
       </div>

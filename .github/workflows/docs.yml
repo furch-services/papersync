@@ -1,3 +1,4 @@
+---
 name: Docs
 
 on:
@@ -43,7 +44,9 @@ jobs:
           python-version: "3.13"
 
       - name: Check both languages have the same pages
-        run: diff <(cd docs && find . -name '*.md' | sort) <(cd docs-de && find . -name '*.md' | sort)
+        run: |
+          diff <(cd docs && find . -name '*.md' | sort) \
+               <(cd docs-de && find . -name '*.md' | sort)
 
       - name: Install MkDocs
         run: pip install -r docs/requirements.txt
