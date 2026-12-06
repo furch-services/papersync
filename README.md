@@ -79,6 +79,17 @@ your Papierkram and Paperless-ngx credentials under **Einstellungen**.
 On **Unraid**, install PaperSync from Community Applications
 ([details](https://docs.papersync.furch-services.de/en/stable/admin/installation/#unraid)).
 
+## Support
+
+If PaperSync saves you time, you can support its development on
+[Buy Me a Coffee](https://buymeacoffee.com/furch.services).
+
+<!-- supporters:start -->
+Be the first to [buy me a coffee](https://buymeacoffee.com/furch.services) ☕
+<!-- supporters:end -->
+
+The number above is updated weekly; supporter names are not published.
+
 ## Contributing
 
 Contributions are welcome. See the [developer
