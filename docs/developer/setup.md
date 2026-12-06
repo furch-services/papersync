@@ -57,8 +57,12 @@ The image must always build; CI builds it for every pull request.
 
 ## Documentation
 
+The documentation exists in English (`docs/`, `mkdocs.yml`) and German (`docs-de/`,
+`mkdocs.de.yml`). Both use the same file names. **Always update both.**
+
 ```bash
 pip install -r docs/requirements.txt
-mkdocs serve          # live preview at http://127.0.0.1:8000
-mkdocs build --strict # what CI runs
+mkdocs serve                    # English, live preview at http://127.0.0.1:8000
+mkdocs serve -f mkdocs.de.yml   # German
+mkdocs build --strict           # what CI runs, also with -f mkdocs.de.yml
 ```

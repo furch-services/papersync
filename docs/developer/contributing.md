@@ -19,4 +19,5 @@ Contributions are welcome. Before you start, read:
 - One topic per PR, with tests; CI and the SonarQube quality gate must pass
 - [Conventional commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `chore:`, …
 - Sign off your commits (`git commit -s`, [Developer Certificate of Origin](https://developercertificate.org/))
+- Update the documentation in English (`docs/`) and German (`docs-de/`)
 - Contributions are licensed under AGPL-3.0

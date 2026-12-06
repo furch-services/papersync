@@ -41,7 +41,7 @@ app/
 migrations/       Alembic migrations
 tests/            unit/ and integration/ pytest suites
 unraid/           Unraid Community Applications template
-docs/             This documentation (MkDocs)
+docs/, docs-de/   This documentation (MkDocs), English and German
 ```
 
 ## Sync flow
