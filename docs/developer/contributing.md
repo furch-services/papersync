@@ -7,6 +7,8 @@ Contributions are welcome. Before you start, read:
 - [CODE_OF_CONDUCT.md](https://github.com/furch-services/papersync/blob/main/CODE_OF_CONDUCT.md)
 - [SECURITY.md](https://github.com/furch-services/papersync/blob/main/SECURITY.md): report
   vulnerabilities privately
+- [ACCESSIBILITY.md](https://github.com/furch-services/papersync/blob/main/ACCESSIBILITY.md):
+  accessibility goals, known issues, reporting barriers
 
 ## Architecture constraints
 

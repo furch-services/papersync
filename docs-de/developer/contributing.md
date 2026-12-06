@@ -7,6 +7,8 @@ Beiträge sind willkommen. Bevor Sie anfangen, lesen Sie:
 - [CODE_OF_CONDUCT.md](https://github.com/furch-services/papersync/blob/main/CODE_OF_CONDUCT.md)
 - [SECURITY.md](https://github.com/furch-services/papersync/blob/main/SECURITY.md):
   Sicherheitslücken vertraulich melden
+- [ACCESSIBILITY.md](https://github.com/furch-services/papersync/blob/main/ACCESSIBILITY.md):
+  Ziele zur Barrierefreiheit, bekannte Mängel, Barrieren melden (auf Englisch)
 
 ## Architekturvorgaben
 
