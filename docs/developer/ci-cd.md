@@ -9,6 +9,7 @@ All automation runs on GitHub Actions in `.github/workflows/build.yml`.
 | **SonarQube Scan** | every push to `main` / `feat/**`, tags `v*`, pull requests | Runs the tests with coverage, then the SonarQube analysis. The quality gate must pass |
 | **Build and Publish Container** | after the scan | Builds the image; on pushes it pushes to `ghcr.io/furch-services/papersync` and smoke-tests the image built in this run |
 | **Create GitHub Release** | tags `v*` | Creates the GitHub release |
+| **Publish Release Docs** | tags `v*` | Makes Read the Docs sync versions, activate the tag version and rebuild `stable` (needs the `RTD_TOKEN` secret) |
 
 Pull requests build the image but don't push it. The `docs.yml` workflow builds both
 language versions of the documentation with `--strict`.

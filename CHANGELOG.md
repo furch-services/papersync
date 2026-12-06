@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Release pipeline triggers the Read the Docs build of the release docs itself (version sync,
+  activation, `stable` rebuild), so docs no longer depend on Read the Docs receiving the tag webhook
+
 ## [1.1.2] - 2026-12-06
 
 ### Changed
