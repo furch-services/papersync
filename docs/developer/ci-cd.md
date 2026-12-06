@@ -37,12 +37,6 @@ no new issues, coverage ≥ 80%, duplication ≤ 3%. CodeQL runs in addition.
 Weekly updates for pip, Docker and GitHub Actions (`.github/dependabot.yml`). The Python
 base image is pinned to 3.13; only patch updates are proposed.
 
-## Supporter count
-
-`.github/workflows/supporters.yml` runs every Monday (or manually), counts the Buy Me a Coffee
-supporters via their API (`scripts/update_supporters.py`, secret `BMC_TOKEN`) and opens a pull
-request when the number in the README changed. Only the count is published, no names.
-
 ## Releasing
 
 1. Update the version in `app/__init__.py` and `pyproject.toml`.

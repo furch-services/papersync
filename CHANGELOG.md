@@ -7,11 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-
-- README shows the number of Buy Me a Coffee supporters (count only, no names), updated weekly by
-  a scheduled workflow that opens a pull request
-
 ## [1.1.5] - 2026-12-06
 
 ### Added
