@@ -1,0 +1,63 @@
+<div class="px-3 pt-3 text-muted small">{{ total }} Dokument{{ "e" if total != 1 }}{% if search %} für „{{ search }}"{% endif %}</div>
+{% if rows %}
+<div class="table-responsive">
+<table class="table table-sm table-hover mb-0 align-middle">
+  <thead class="table-light">
+    <tr>
+      <th>Rechnungsnr.</th>
+      <th>Rechnungsdatum</th>
+      <th class="text-end">Bruttobetrag</th>
+      <th>Status</th>
+      <th>Synchronisiert am</th>
+      <th>Paperless</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    {% set doc = row.doc %}
+    {% set label, colour = row.status %}
+    <tr>
+      <td class="font-monospace">{{ doc.invoice_no or "—" }}</td>
+      <td class="text-nowrap">{{ doc.document_date or "—" }}</td>
+      <td class="text-end text-nowrap">{{ doc.total_gross | eur }}</td>
+      <td><span class="badge text-bg-{{ colour }}">{{ label }}</span></td>
+      <td class="text-nowrap text-muted small">{{ doc.uploaded_at.strftime('%d.%m.%Y %H:%M') if doc.uploaded_at else "—" }}</td>
+      <td>
+        {% if row.paperless_url %}
+        <a href="{{ row.paperless_url }}" target="_blank" rel="noopener noreferrer" title="In Paperless-ngx öffnen">
+          <i class="bi bi-box-arrow-up-right"></i> #{{ doc.paperless_document_id }}
+        </a>
+        {% else %}
+        <span class="text-muted">—</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+{% if total_pages > 1 %}
+<nav class="p-3" aria-label="Seiten">
+  <ul class="pagination pagination-sm mb-0">
+    {% macro page_link(p, text, disabled=false, active=false) -%}
+    <li class="page-item {% if disabled %}disabled{% endif %} {% if active %}active{% endif %}">
+      {% set url = "/documents?page=" ~ p ~ "&search=" ~ (search | urlencode) %}
+      <a class="page-link" href="{{ url }}" hx-get="{{ url }}" hx-target="#documents-table" hx-swap="innerHTML" hx-push-url="true">{{ text }}</a>
+    </li>
+    {%- endmacro %}
+    {{ page_link(page - 1, "‹", disabled=page <= 1) }}
+    {% if page_numbers[0] > 1 %}{{ page_link(1, 1) }}{% if page_numbers[0] > 2 %}<li class="page-item disabled"><span class="page-link">…</span></li>{% endif %}{% endif %}
+    {% for p in page_numbers %}{{ page_link(p, p, active=(p == page)) }}{% endfor %}
+    {% if page_numbers[-1] < total_pages %}{% if page_numbers[-1] < total_pages - 1 %}<li class="page-item disabled"><span class="page-link">…</span></li>{% endif %}{{ page_link(total_pages, total_pages) }}{% endif %}
+    {{ page_link(page + 1, "›", disabled=page >= total_pages) }}
+  </ul>
+</nav>
+{% endif %}
+
+{% else %}
+<div class="p-5 text-center text-muted">
+  <i class="bi bi-file-earmark-x fs-2 d-block mb-2"></i>
+  {% if search %}Keine Dokumente für „{{ search }}" gefunden.{% else %}Noch keine Dokumente synchronisiert.{% endif %}
+</div>
+{% endif %}
