@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Before filing a bug, please check the [troubleshooting guide](https://docs.papersync.furch-services.de/en/latest/admin/troubleshooting/) and search existing issues.
+        Before filing a bug, please check the [troubleshooting guide](https://docs.papersync.furch-services.de/en/stable/admin/troubleshooting/) and search existing issues.
 
   - type: input
     id: version
