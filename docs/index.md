@@ -43,7 +43,7 @@ self-hosted container: no separate workers, no message queues, no external datab
 ## At a glance
 
 | | |
-|---|---|
+| --- | --- |
 | **Deployment** | One Docker container (`ghcr.io/furch-services/papersync`) |
 | **Storage** | SQLite in a mounted volume |
 | **Stack** | Python 3.13, FastAPI, SQLAlchemy, Alembic, APScheduler, Jinja2, HTMX |

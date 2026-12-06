@@ -5,7 +5,7 @@ PaperSync wird als ein Docker-Image ausgeliefert: `ghcr.io/furch-services/papers
 ## Image-Tags
 
 | Tag | Inhalt |
-|---|---|
+| --- | --- |
 | `latest` | Neuestes Release (empfohlen) |
 | `X.Y.Z`, `X.Y` | Ein bestimmtes Release, z. B. `1.1.0` |
 | `edge` | Aktueller Stand des Branches `main`: unveröffentlichte Änderungen, kann Datenbank-Migrationen enthalten |

@@ -50,6 +50,13 @@ ruff format app tests migrations
 
 CI runs `ruff check` and `ruff format --check` and fails on findings.
 
+Markdown files are checked with markdownlint (rules in `.markdownlint-cli2.jsonc`):
+
+```bash
+npx markdownlint-cli2          # check
+npx markdownlint-cli2 --fix    # fix what can be fixed automatically
+```
+
 ## Docker
 
 ```bash

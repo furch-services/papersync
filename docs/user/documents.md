@@ -6,7 +6,7 @@
 ## Columns
 
 | Column | Content |
-|---|---|
+| --- | --- |
 | Rechnungsnr. | Invoice number from Papierkram |
 | Rechnungsdatum | Invoice date |
 | Bruttobetrag | Gross amount |
@@ -19,7 +19,7 @@ The Paperless link appears once Paperless-ngx has finished processing the upload
 ## Status
 
 | Status | Meaning |
-|---|---|
+| --- | --- |
 | **Hochgeladen** | In Paperless-ngx, done |
 | **Wartet auf Paperless** | Uploaded; Paperless-ngx is still processing it. Resolved on the next sync |
 | **Fehlgeschlagen (n/max)** | Download or upload failed. PaperSync retries on the next sync |
@@ -36,7 +36,7 @@ and the address bar keeps the search, so you can bookmark or share it.
 (`papersync-sync-history-YYYY-MM-DD.csv`), independent of search and paging.
 
 | Column | Content |
-|---|---|
+| --- | --- |
 | `synced_at` | Processing time, ISO 8601, UTC |
 | `invoice_no` | Invoice number |
 | `document_date` | Invoice date |

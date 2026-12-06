@@ -5,14 +5,14 @@ Das Dashboard ist die Startseite nach der Anmeldung.
 ## Aktionen
 
 | Schaltfläche | Funktion |
-|---|---|
+| --- | --- |
 | **Testlauf** | Probelauf: zeigt die Rechnungen, die hochgeladen würden, lädt aber nichts hoch |
 | **Jetzt synchronisieren** | Startet sofort einen Sync, unabhängig vom Zeitplan |
 
 ## Statuskarten
 
 | Karte | Bedeutung |
-|---|---|
+| --- | --- |
 | **Scheduler** | Ob die automatische Synchronisierung läuft und wann der nächste Lauf ansteht |
 | **Letzter Sync** | Zeitpunkt des letzten erfolgreichen Syncs |
 | **Hochgeladen (gesamt)** | Bisher nach Paperless-ngx hochgeladene Dokumente |

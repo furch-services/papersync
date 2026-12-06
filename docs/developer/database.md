@@ -7,7 +7,7 @@ live in `migrations/versions/` and run automatically when the app starts
 ## Tables
 
 | Table | Content |
-|---|---|
+| --- | --- |
 | `settings` | Web UI settings, a single row; API credentials encrypted |
 | `processed_documents` | One row per synced document: status, retry count, Paperless IDs, invoice metadata. This is the dedup table |
 | `sync_state` | Last sync, last successful sync, last error, total count |
@@ -16,7 +16,7 @@ live in `migrations/versions/` and run automatically when the app starts
 ### Document status
 
 | Status | Meaning |
-|---|---|
+| --- | --- |
 | `PENDING` | Uploaded to Paperless-ngx, task result not yet known |
 | `UPLOADED` | Paperless document ID known, done |
 | `FAILED` | Last attempt failed; `retry_count` counts attempts. At `MAX_RETRIES` it's skipped |

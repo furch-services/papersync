@@ -5,7 +5,7 @@ All automation runs on GitHub Actions in `.github/workflows/build.yml`.
 ## Pipeline
 
 | Job | When | What |
-|---|---|---|
+| --- | --- | --- |
 | **SonarQube Scan** | every push to `main` / `feat/**`, tags `v*`, pull requests | Runs the tests with coverage, then the SonarQube analysis. The quality gate must pass |
 | **Build and Publish Container** | after the scan | Builds the image; on pushes it pushes to `ghcr.io/furch-services/papersync` and smoke-tests the image built in this run |
 | **Create GitHub Release** | tags `v*` | Creates the GitHub release |
@@ -16,7 +16,7 @@ language versions of the documentation with `--strict`.
 ### Image tags
 
 | Tag | Set for |
-|---|---|
+| --- | --- |
 | `latest` | release tags `vX.Y.Z` |
 | `X.Y.Z`, `X.Y` | release tags `vX.Y.Z` |
 | `edge` | pushes to `main` |

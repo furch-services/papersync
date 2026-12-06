@@ -5,7 +5,7 @@ Die gesamte Automatisierung läuft über GitHub Actions in `.github/workflows/bu
 ## Pipeline
 
 | Job | Wann | Was |
-|---|---|---|
+| --- | --- | --- |
 | **SonarQube Scan** | jeder Push auf `main` / `feat/**`, Tags `v*`, Pull Requests | Führt die Tests mit Abdeckung aus, dann die SonarQube-Analyse. Das Quality Gate muss bestanden werden |
 | **Build and Publish Container** | nach dem Scan | Baut das Image; bei Pushes wird es nach `ghcr.io/furch-services/papersync` hochgeladen und das in diesem Lauf gebaute Image per Smoke-Test geprüft |
 | **Create GitHub Release** | Tags `v*` | Erstellt das GitHub-Release |
@@ -16,7 +16,7 @@ Sprachfassungen der Dokumentation mit `--strict`.
 ### Image-Tags
 
 | Tag | Gesetzt für |
-|---|---|
+| --- | --- |
 | `latest` | Release-Tags `vX.Y.Z` |
 | `X.Y.Z`, `X.Y` | Release-Tags `vX.Y.Z` |
 | `edge` | Pushes auf `main` |

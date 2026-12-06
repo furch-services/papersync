@@ -1,6 +1,7 @@
 # Contributing to PaperSync
 
-Thank you for your interest in contributing. PaperSync is maintained by [Furch Services](https://furch-services.de) — this document covers everything you need to get started.
+Thank you for your interest in contributing. PaperSync is maintained by [Furch
+Services](https://furch-services.de) — this document covers everything you need to get started.
 
 ## Before you start
 
@@ -30,11 +31,12 @@ mkdir -p data logs
 uvicorn app.main:app --reload   # applies migrations on startup
 ```
 
-The app is now running at `http://localhost:8000`. Log in with username `admin` and the password you set via `APP_PASSWORD`.
+The app is now running at `http://localhost:8000`. Log in with username `admin` and the password you
+set via `APP_PASSWORD`.
 
 ## Project structure
 
-```
+```text
 app/
   api/            # Route handlers
   core/           # Config, database, auth, CSRF, crypto, logging
@@ -73,7 +75,8 @@ Always review the generated migration file before committing — autogenerate is
 
 ### Code style
 
-The project uses [Ruff](https://docs.astral.sh/ruff/) for linting and [Black](https://black.readthedocs.io/) for formatting:
+The project uses [Ruff](https://docs.astral.sh/ruff/) for linting and
+[Black](https://black.readthedocs.io/) for formatting:
 
 ```bash
 ruff check app/ tests/
@@ -84,7 +87,8 @@ Both run as part of CI. PRs with lint or formatting errors will not be merged.
 
 ### Type hints
 
-All new code must have full type hints. Use `Pydantic` models for request/response schemas and `SQLAlchemy` typed columns for models.
+All new code must have full type hints. Use `Pydantic` models for request/response schemas and
+`SQLAlchemy` typed columns for models.
 
 ## Tests
 
@@ -94,7 +98,8 @@ pytest tests/
 pytest tests/ --cov=app --cov-report=term-missing
 ```
 
-Write tests for new features and bug fixes. PRs that reduce coverage without justification will be asked to add tests.
+Write tests for new features and bug fixes. PRs that reduce coverage without justification will be
+asked to add tests.
 
 ## Submitting a pull request
 
@@ -108,7 +113,7 @@ Write tests for new features and bug fixes. PRs that reduce coverage without jus
 
 Use the conventional commits format:
 
-```
+```text
 feat: add dry-run mode to manual sync
 fix: handle missing invoice PDF gracefully
 chore: update dependencies
@@ -126,4 +131,5 @@ Open a GitHub issue with:
 
 ## Security vulnerabilities
 
-Do **not** open a public issue for security vulnerabilities. Contact **Maximilian Furch** directly at **github@furch-services.de**. See [SECURITY.md](SECURITY.md) for the full policy.
+Do **not** open a public issue for security vulnerabilities. Contact **Maximilian Furch** directly
+at **<github@furch-services.de>**. See [SECURITY.md](SECURITY.md) for the full policy.

@@ -8,7 +8,7 @@ PaperSync hat zwei Arten von Einstellungen:
 ## Umgebungsvariablen
 
 | Variable | Pflicht | Standard | Beschreibung |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `SECRET_KEY` | ja | — | Fernet-Schlüssel. Verschlüsselt gespeicherte API-Zugangsdaten und signiert Sitzungen und CSRF-Tokens |
 | `APP_PASSWORD` | ja | — | Passwort für die Weboberfläche |
 | `APP_USERNAME` | nein | `admin` | Benutzername für die Weboberfläche |
@@ -31,7 +31,7 @@ python3 -c "import secrets; print(secrets.token_hex(32))"
 ## Einstellungen in der Weboberfläche
 
 | Einstellung | Beschreibung |
-|---|---|
+| --- | --- |
 | Papierkram API URL | z. B. `https://ihrefirma.papierkram.de` (`/api/v1` wird automatisch ergänzt) |
 | Papierkram API Key | Bearer-Token aus Papierkram → Einstellungen → API |
 | Paperless Base URL | URL Ihrer Paperless-ngx-Instanz |
