@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-12-06
+
+### Changed
+
+- Dependencies updated: FastAPI 0.165.1 (with Starlette 1.10), SQLAlchemy 2.1.9, Alembic 1.20.1,
+  python-multipart 0.0.34
+- `alembic.ini` uses the current `path_separator` option
+
 ## [1.1.3] - 2026-12-06
 
 ### Fixed
