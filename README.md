@@ -90,6 +90,7 @@ before opening a PR:
 - [CONTRIBUTING.md](CONTRIBUTING.md) — dev setup, architecture constraints, PR process
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — community standards
 - [SECURITY.md](SECURITY.md) — how to report vulnerabilities
+- [ACCESSIBILITY.md](ACCESSIBILITY.md) — accessibility goals, known issues, reporting barriers
 
 ## Maintainer
 

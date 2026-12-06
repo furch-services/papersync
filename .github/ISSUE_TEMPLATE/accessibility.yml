@@ -1,0 +1,51 @@
+---
+name: Accessibility issue
+description: Report a barrier for people using assistive technology, keyboard or zoom
+labels: ["accessibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an accessibility barrier. See ACCESSIBILITY.md for our goals and
+        known issues. If you'd rather not report publicly, write to github@furch-services.de.
+
+  - type: input
+    id: location
+    attributes:
+      label: Page or function
+      description: Where did you run into the barrier?
+      placeholder: e.g. Dashboard, settings form, documentation page
+    validations:
+      required: true
+
+  - type: textarea
+    id: barrier
+    attributes:
+      label: What happened?
+      description: What did you try to do, and what got in the way?
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+
+  - type: input
+    id: assistive-technology
+    attributes:
+      label: Assistive technology
+      placeholder: e.g. NVDA 2026.4, VoiceOver, keyboard only, 200% zoom
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and operating system
+      placeholder: e.g. Firefox 145 on Windows 11
+
+  - type: input
+    id: version
+    attributes:
+      label: PaperSync version
+      description: Shown at /health
+      placeholder: e.g. 1.1.4
