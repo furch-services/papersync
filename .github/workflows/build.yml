@@ -25,6 +25,16 @@ jobs:
   sonarqube:
     name: SonarQube Scan
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write  # OIDC login to SonarQube Cloud, no stored token
+    env:
+      # The free plan analyses only main and pull requests to main.
+      # Pull requests from forks get no OIDC token, so the scan is skipped there.
+      RUN_SONAR: >-
+        ${{ github.ref == 'refs/heads/main' ||
+        (github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository) }}
 
     steps:
       - name: Checkout repository
@@ -67,27 +77,20 @@ jobs:
             --cov-report=xml:coverage.xml \
             -q
 
-      - name: SonarQube Scan (branch)
-        if: github.event_name == 'push'
-        uses: sonarsource/sonarqube-scan-action@v6
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
+      - name: Authenticate to SonarQube Cloud (OIDC)
+        id: sonar-auth
+        if: env.RUN_SONAR == 'true'
+        uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad  # v1.2
         with:
-          args: >
-            -Dsonar.branch.name=${{ github.ref_name }}
+          project-key: furch-services_PaperSync
+          # Only the scan step below gets the token
+          export-env: false
 
-      - name: SonarQube Scan (pull request)
-        if: github.event_name == 'pull_request'
-        uses: sonarsource/sonarqube-scan-action@v6
+      - name: SonarQube Cloud Scan
+        if: env.RUN_SONAR == 'true'
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16  # v8.5.1
         env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
-        with:
-          args: >
-            -Dsonar.pullrequest.key=${{ github.event.pull_request.number }}
-            -Dsonar.pullrequest.branch=${{ github.head_ref }}
-            -Dsonar.pullrequest.base=${{ github.base_ref }}
+          SONAR_TOKEN: ${{ steps.sonar-auth.outputs.sonar-token }}
 
   build:
     name: Build and Publish Container

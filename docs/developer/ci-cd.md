@@ -6,7 +6,7 @@ All automation runs on GitHub Actions in `.github/workflows/build.yml`.
 
 | Job | When | What |
 | --- | --- | --- |
-| **SonarQube Scan** | every push to `main` / `feat/**`, tags `v*`, pull requests | Runs the tests with coverage, then the SonarQube analysis. The quality gate must pass |
+| **SonarQube Scan** | every push to `main` / `feat/**`, tags `v*`, pull requests | Runs the tests with coverage, then the SonarQube Cloud analysis (only `main` and pull requests to `main`, not from forks). The quality gate must pass |
 | **Build and Publish Container** | after the scan | Builds the image; on pushes it pushes to `ghcr.io/furch-services/papersync` and smoke-tests the image built in this run |
 | **Create GitHub Release** | tags `v*` | Creates the GitHub release |
 | **Publish Release Docs** | tags `v*` | Makes Read the Docs sync versions, activate the tag version and rebuild `stable` (needs the `RTD_TOKEN` secret) |
@@ -28,7 +28,8 @@ changes, including database migrations, only with the next release.
 
 ## Quality gate
 
-SonarQube (`sonar-project.properties`, project key `PaperSync`) requires for new code:
+SonarQube Cloud (`sonar-project.properties`, project key `furch-services_PaperSync`) requires for
+new code:
 no new issues, coverage ≥ 80%, duplication ≤ 3%. CodeQL runs in addition.
 
 ## Dependabot
