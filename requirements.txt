@@ -3,7 +3,7 @@ fastapi==0.115.12
 uvicorn[standard]==0.55.0
 
 # Database
-sqlalchemy==2.0.41
+sqlalchemy==2.1.9
 alembic==1.14.1
 
 # Scheduler
