@@ -36,6 +36,15 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: Check release tag matches app version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          APP_VERSION=$(python -c "import re; print(re.search(r'__version__ = \"(.+)\"', open('app/__init__.py').read()).group(1))")
+          if [ "v${APP_VERSION}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match app version ${APP_VERSION} (app/__init__.py)"
+            exit 1
+          fi
+
       - name: Install dependencies
         run: pip install -r requirements.txt
 

@@ -1,1 +1,3 @@
-__version__ = "1.0.0"
+# Single source of the application version. pyproject.toml must match
+# (checked by tests), and release tags vX.Y.Z must match (checked in CI).
+__version__ = "1.0.2"

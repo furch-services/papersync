@@ -56,15 +56,15 @@
     <nav class="p-3">
       <ul class="pagination pagination-sm mb-0">
         <li class="page-item {% if page <= 1 %}disabled{% endif %}">
-          <a class="page-link" href="?page={{ page - 1 }}&level={{ level_filter }}&search={{ search }}">‹</a>
+          <a class="page-link" href="?page={{ page - 1 }}&level={{ level_filter | urlencode }}&search={{ search | urlencode }}">‹</a>
         </li>
         {% for p in range(1, total_pages + 1) %}
         <li class="page-item {% if p == page %}active{% endif %}">
-          <a class="page-link" href="?page={{ p }}&level={{ level_filter }}&search={{ search }}">{{ p }}</a>
+          <a class="page-link" href="?page={{ p }}&level={{ level_filter | urlencode }}&search={{ search | urlencode }}">{{ p }}</a>
         </li>
         {% endfor %}
         <li class="page-item {% if page >= total_pages %}disabled{% endif %}">
-          <a class="page-link" href="?page={{ page + 1 }}&level={{ level_filter }}&search={{ search }}">›</a>
+          <a class="page-link" href="?page={{ page + 1 }}&level={{ level_filter | urlencode }}&search={{ search | urlencode }}">›</a>
         </li>
       </ul>
     </nav>
