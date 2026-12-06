@@ -129,3 +129,22 @@ def get_daily_upload_counts(db: Session, days: int = 14) -> dict[str, int]:
         .all()
     )
     return {row.day: row.cnt for row in rows}
+
+
+def list_documents(
+    db: Session,
+    page: int = 1,
+    page_size: int = 50,
+    search: str | None = None,
+) -> tuple[list[ProcessedDocument], int]:
+    q = db.query(ProcessedDocument)
+    if search:
+        q = q.filter(ProcessedDocument.invoice_no.ilike(f"%{search}%"))
+    total = q.count()
+    items = (
+        q.order_by(ProcessedDocument.uploaded_at.desc(), ProcessedDocument.id.desc())
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+        .all()
+    )
+    return items, total
