@@ -15,7 +15,7 @@
       datasets: [
         {
           data,
-          backgroundColor: "#2f84ff",
+          backgroundColor: "#1765d1",
           borderRadius: 4,
           borderSkipped: false,
         },

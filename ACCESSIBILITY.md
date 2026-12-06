@@ -14,20 +14,26 @@ We aim for conformance with the [Web Content Accessibility Guidelines (WCAG)
 
 ## Status
 
-PaperSync is **partially conformant** with WCAG 2.2 AA: some parts don't fully meet the standard
-yet (see [Known issues](#known-issues)). No external audit has been carried out; the status is
-based on automated checks and manual review by the maintainer.
+PaperSync aims to conform with WCAG 2.2 AA. As no external audit has been carried out yet, we
+state it as **partially conformant**: the status is based on automated checks and manual review
+by the maintainer (see [Known issues](#known-issues)).
 
 The web UI is in German. The documentation is available in English and German.
 
 ### What is in place
 
 - Every page declares its language (`<html lang="de">`) and has a descriptive title
+- A "Zum Inhalt springen" (skip to content) link is the first focusable element on every page
 - All form fields on the login and settings pages have linked labels; the login form supports
   password managers (`autocomplete`) and doesn't move focus automatically
 - Semantic structure: landmarks for header and navigation with `aria-label`, a `<search>` region,
   tables with header cells, alerts with `role="alert"`
-- Logo and favicon carry a text alternative (`<title>`)
+- Text, buttons and links in the brand blue `#1765d1` reach at least 4.5:1 contrast (5.5:1 on
+  white); the documentation uses a lighter blue in dark mode
+- The upload chart on the dashboard has a text alternative (a data table for screen readers)
+- Status messages are announced: sync and dry-run results, saved settings and the number of
+  search results on the documents page (`role="status"`)
+- Decorative icons are hidden from assistive technology; logo and favicon carry a text alternative
 - All functions work without a mouse; focus indicators come from Bootstrap's defaults
 - Rendered pages are valid HTML (Nu HTML Checker)
 
@@ -46,13 +52,10 @@ with the keyboard and a screen reader.
 
 | Issue | Affected | WCAG |
 | --- | --- | --- |
-| The brand blue `#2f84ff` with white text (primary buttons, active navigation) and as link colour on white reaches a contrast ratio of about 3.6:1; normal text needs 4.5:1 | Web UI, documentation | 1.4.3 Contrast (Minimum) |
-| The upload chart on the dashboard has no text alternative; the numbers are only shown graphically | Web UI dashboard | 1.1.1 Non-text Content |
-| Areas updated automatically (recent log entries every 30 seconds, live search results) are not announced to screen readers (no `aria-live`) | Web UI dashboard, documents | 4.1.3 Status Messages |
-| Decorative icons (Bootstrap Icons) are not explicitly hidden from assistive technology (`aria-hidden`) | Web UI | 1.1.1 Non-text Content |
-| There is no "skip to content" link | Web UI | 2.4.1 Bypass Blocks |
+| The list of recent log entries on the dashboard refreshes every 30 seconds without being announced. This is intentional: announcing the whole list every 30 seconds would interrupt screen reader users; the full log is available on the Logs page | Web UI dashboard | 4.1.3 Status Messages |
+| No external accessibility audit or test with assistive technology users has been carried out yet | Web UI, documentation | — |
 
-We plan to fix these issues; progress is tracked in GitHub issues with the `accessibility` label.
+Fixes are tracked in GitHub issues with the `accessibility` label.
 
 ## Reporting a barrier
 

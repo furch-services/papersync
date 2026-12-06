@@ -4,7 +4,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
   <h1 class="h3 mb-0">Dokumente</h1>
   <a href="/api/export/sync-history.csv" class="btn btn-sm btn-outline-primary" download>
-    <i class="bi bi-filetype-csv"></i> Export CSV
+    <i class="bi bi-filetype-csv" aria-hidden="true"></i> Export CSV
   </a>
 </div>
 
@@ -29,6 +29,7 @@
 </div>
 
 <div class="card">
+  <div id="documents-status" class="visually-hidden" role="status"></div>
   <div class="card-body p-0" id="documents-table">
     {% include "_documents_table.html" %}
   </div>

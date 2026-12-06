@@ -21,7 +21,8 @@
 
     :root {
       --ps-bg: #f4f3f0;
-      --ps-primary: #2f84ff;
+      /* #1765d1: 5.5:1 on white, 4.96:1 on --ps-bg (WCAG AA) */
+      --ps-primary: #1765d1;
       --ps-dark: #041834;
     }
 
@@ -33,6 +34,9 @@
     .input-narrow { max-width: 120px; }
     .input-medium { max-width: 300px; }
     .activity-chart { max-height: 220px; }
+    .skip-link:focus { position: absolute; top: .5rem; left: .5rem; z-index: 1080;
+                       padding: .5rem 1rem; background: #fff; color: var(--ps-dark);
+                       border-radius: .375rem; box-shadow: 0 0 0 .25rem rgba(23, 101, 209, .5); }
 
     .sidebar { min-height: calc(100vh - 56px); background: var(--ps-dark); }
     .sidebar .nav-link { color: rgba(255,255,255,.55); border-radius: 6px; margin-bottom: 2px; font-family: 'Epilogue', sans-serif; }
@@ -43,7 +47,7 @@
     .card { border: none; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
 
     .btn-primary { background-color: var(--ps-primary); border-color: var(--ps-primary); }
-    .btn-primary:hover { background-color: #1a6ee0; border-color: #1a6ee0; }
+    .btn-primary:hover { background-color: #1559b8; border-color: #1559b8; }
     .btn-outline-primary { color: var(--ps-primary); border-color: var(--ps-primary); }
     .btn-outline-primary:hover { background-color: var(--ps-primary); border-color: var(--ps-primary); }
     a { color: var(--ps-primary); }
@@ -56,13 +60,14 @@
   </style>
 </head>
 <body>
+<a class="visually-hidden-focusable skip-link" href="#main-content">Zum Inhalt springen</a>
 <nav class="navbar px-3 d-flex justify-content-between" aria-label="Hauptnavigation">
   <a class="navbar-brand" href="/dashboard">
     <img src="/static/img/logo.svg" alt="PaperSync" class="navbar-logo">
   </a>
   <form method="post" action="/logout" class="m-0">
     <button type="submit" class="btn btn-sm btn-outline-secondary text-white">
-      <i class="bi bi-box-arrow-right me-1"></i>Abmelden
+      <i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>Abmelden
     </button>
   </form>
 </nav>
@@ -72,36 +77,36 @@
       <ul class="nav flex-column">
         <li class="nav-item">
           <a class="nav-link {% if request.url.path in ['/', '/dashboard'] %}active{% endif %}" href="/dashboard">
-            <i class="bi bi-speedometer2"></i> Dashboard
+            <i class="bi bi-speedometer2" aria-hidden="true"></i> Dashboard
           </a>
         </li>
         <li class="nav-item">
           <a class="nav-link {% if '/documents' in request.url.path %}active{% endif %}" href="/documents">
-            <i class="bi bi-file-earmark-text"></i> Dokumente
+            <i class="bi bi-file-earmark-text" aria-hidden="true"></i> Dokumente
           </a>
         </li>
         <li class="nav-item">
           <a class="nav-link {% if '/settings' in request.url.path %}active{% endif %}" href="/settings">
-            <i class="bi bi-gear"></i> Einstellungen
+            <i class="bi bi-gear" aria-hidden="true"></i> Einstellungen
           </a>
         </li>
         <li class="nav-item">
           <a class="nav-link {% if '/logs' in request.url.path %}active{% endif %}" href="/logs">
-            <i class="bi bi-journal-text"></i> Logs
+            <i class="bi bi-journal-text" aria-hidden="true"></i> Logs
           </a>
         </li>
       </ul>
     </nav>
-    <main class="col-md-10 p-4">
+    <main class="col-md-10 p-4" id="main-content">
       {% if request.query_params.get('saved') %}
       <div class="alert alert-success alert-dismissible fade show" role="alert">
-        <i class="bi bi-check-circle"></i> Einstellungen gespeichert.
+        <i class="bi bi-check-circle" aria-hidden="true"></i> Einstellungen gespeichert.
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
       </div>
       {% endif %}
       {% if request.query_params.get('syncing') %}
       <div class="alert alert-info alert-dismissible fade show" role="alert">
-        <i class="bi bi-arrow-repeat"></i> Synchronisation gestartet…
+        <i class="bi bi-arrow-repeat" aria-hidden="true"></i> Synchronisation gestartet…
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
       </div>
       {% endif %}
