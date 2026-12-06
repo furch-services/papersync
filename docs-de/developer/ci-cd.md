@@ -9,6 +9,7 @@ Die gesamte Automatisierung läuft über GitHub Actions in `.github/workflows/bu
 | **SonarQube Scan** | jeder Push auf `main` / `feat/**`, Tags `v*`, Pull Requests | Führt die Tests mit Abdeckung aus, dann die SonarQube-Analyse. Das Quality Gate muss bestanden werden |
 | **Build and Publish Container** | nach dem Scan | Baut das Image; bei Pushes wird es nach `ghcr.io/furch-services/papersync` hochgeladen und das in diesem Lauf gebaute Image per Smoke-Test geprüft |
 | **Create GitHub Release** | Tags `v*` | Erstellt das GitHub-Release |
+| **Publish Release Docs** | Tags `v*` | Lässt Read the Docs die Versionen neu einlesen, die Tag-Version aktivieren und `stable` neu bauen (braucht das Secret `RTD_TOKEN`) |
 
 Pull Requests bauen das Image, laden es aber nicht hoch. Der Workflow `docs.yml` baut beide
 Sprachfassungen der Dokumentation mit `--strict`.
