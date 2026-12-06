@@ -17,7 +17,7 @@ from app.core.logging_config import setup_logging
 from app.repositories.settings_repo import get_settings
 from app.repositories import sync_state_repo
 from app.scheduler import scheduler as sched
-from app.api import auth as auth_router, dashboard, documents, logs, settings as settings_router, stats, sync
+from app.api import auth as auth_router, dashboard, documents, export, logs, settings as settings_router, stats, sync
 
 
 _AUTH_EXEMPT = {"/login", "/health", "/sync/trigger"}
@@ -29,6 +29,8 @@ class AuthMiddleware(BaseHTTPMiddleware):
             return await call_next(request)
         token = request.cookies.get(SESSION_COOKIE)
         if not token or not verify_session_token(token):
+            if request.url.path.startswith("/api/"):
+                return JSONResponse({"detail": "Not authenticated"}, status_code=401)
             return RedirectResponse("/login", status_code=303)
         return await call_next(request)
 
@@ -85,6 +87,7 @@ app.add_middleware(AuthMiddleware)
 app.include_router(auth_router.router)
 app.include_router(dashboard.router)
 app.include_router(documents.router)
+app.include_router(export.router)
 app.include_router(settings_router.router)
 app.include_router(logs.router)
 app.include_router(stats.router)

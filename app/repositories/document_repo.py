@@ -148,3 +148,11 @@ def list_documents(
         .all()
     )
     return items, total
+
+
+def get_all_documents(db: Session) -> list[ProcessedDocument]:
+    return (
+        db.query(ProcessedDocument)
+        .order_by(ProcessedDocument.uploaded_at.desc(), ProcessedDocument.id.desc())
+        .all()
+    )
