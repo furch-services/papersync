@@ -168,4 +168,4 @@ jobs:
             docker pull ghcr.io/furch-services/papersync:${{ github.ref_name }}
             ```
 
-            See [README](https://github.com/furch-services/papersync#deployment) for deployment instructions.
+            See the [installation guide](https://papersync.readthedocs.io/en/latest/admin/installation/) for deployment instructions.
