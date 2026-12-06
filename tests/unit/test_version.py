@@ -13,3 +13,8 @@ def test_pyproject_version_matches_app_version():
 
 def test_changelog_mentions_current_version():
     assert f"## [{__version__}]" in (ROOT / "CHANGELOG.md").read_text()
+
+
+def test_german_changelog_mentions_current_version():
+    """docs-de/changelog.md translates CHANGELOG.md and must be updated on every release."""
+    assert f"## [{__version__}]" in (ROOT / "docs-de" / "changelog.md").read_text()

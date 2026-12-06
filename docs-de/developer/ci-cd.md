@@ -39,7 +39,8 @@ Python-Basis-Image ist auf 3.13 festgelegt; es werden nur Patch-Updates vorgesch
 ## Release erstellen
 
 1. Version in `app/__init__.py` und `pyproject.toml` anheben.
-2. Release in `CHANGELOG.md` und in den `<Changes>` von `unraid/papersync.xml` eintragen.
+2. Release in `CHANGELOG.md`, in die deutsche Übersetzung `docs-de/changelog.md` (ein Test
+   prüft beide) und in die `<Changes>` von `unraid/papersync.xml` eintragen.
 3. Auf `main` mergen, dann taggen und pushen:
 
     ```bash

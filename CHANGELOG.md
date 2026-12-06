@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (pymarkdown), JavaScript/CSS/HTML/SVG (Biome) and validates the rendered pages
 - Release pipeline triggers the Read the Docs build of the release docs itself (version sync,
   activation, `stable` rebuild), so docs no longer depend on Read the Docs receiving the tag webhook
+- Changelog in English and German in the documentation
 
 ## [1.1.2] - 2026-12-06
 
