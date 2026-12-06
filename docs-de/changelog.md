@@ -6,6 +6,14 @@ ist maßgeblich.
 Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionsnummern
 folgen [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.1.4] - 2026-12-06
+
+### Geändert
+
+- Abhängigkeiten aktualisiert: FastAPI 0.165.1 (mit Starlette 1.10), SQLAlchemy 2.1.9,
+  Alembic 1.20.1, python-multipart 0.0.34
+- `alembic.ini` verwendet die aktuelle Option `path_separator`
+
 ## [1.1.3] - 2026-12-06
 
 ### Behoben
