@@ -3,7 +3,8 @@
 :root,
 [data-md-color-scheme="slate"] {
   --ps-bg: #f4f3f0;
-  --ps-primary: #2f84ff;
+  /* #1765d1: 5.5:1 on white (WCAG AA); the logo keeps its own colours */
+  --ps-primary: #1765d1;
   --ps-dark: #041834;
 }
 
@@ -51,4 +52,9 @@
 .md-header__button.md-logo img,
 .md-header__button.md-logo svg {
   height: 2rem;
+}
+
+/* Dark mode: lighter blue for links and accents (5.97:1 on Material's slate background) */
+[data-md-color-scheme="slate"] {
+  --ps-primary: #5c9dff;
 }

@@ -91,5 +91,6 @@ def documents_page(
             "page_numbers": page_numbers(page, total_pages),
             "total": total,
             "search": search,
+            "htmx": bool(request.headers.get("HX-Request")),
         },
     )

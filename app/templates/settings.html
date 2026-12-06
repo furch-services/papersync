@@ -3,10 +3,10 @@
 {% block content %}
 <h1 class="h3 mb-4">Einstellungen</h1>
 
-<div id="settings-feedback" class="mb-3"></div>
+<div id="settings-feedback" class="mb-3" role="status"></div>
 
 {% if error %}
-<div class="alert alert-danger"><i class="bi bi-exclamation-triangle me-1"></i>{{ error }}</div>
+<div class="alert alert-danger"><i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>{{ error }}</div>
 {% endif %}
 
 <form method="post" action="/settings"
@@ -14,7 +14,7 @@
   <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
   <div class="card mb-4">
-    <div class="card-header fw-semibold"><i class="bi bi-receipt me-1"></i>Papierkram</div>
+    <div class="card-header fw-semibold"><i class="bi bi-receipt me-1" aria-hidden="true"></i>Papierkram</div>
     <div class="card-body">
       <div class="mb-3">
         <label class="form-label" for="papierkram_api_url">API URL</label>
@@ -32,7 +32,7 @@
   </div>
 
   <div class="card mb-4">
-    <div class="card-header fw-semibold"><i class="bi bi-archive me-1"></i>Paperless-ngx</div>
+    <div class="card-header fw-semibold"><i class="bi bi-archive me-1" aria-hidden="true"></i>Paperless-ngx</div>
     <div class="card-body">
       <div class="mb-3">
         <label class="form-label" for="paperless_base_url">Base URL</label>
@@ -49,7 +49,7 @@
   </div>
 
   <div class="card mb-4">
-    <div class="card-header fw-semibold"><i class="bi bi-clock me-1"></i>Synchronisation</div>
+    <div class="card-header fw-semibold"><i class="bi bi-clock me-1" aria-hidden="true"></i>Synchronisation</div>
     <div class="card-body">
       <div class="mb-3">
         <label class="form-label" for="polling_interval_minutes">Polling-Intervall (Minuten)</label>
@@ -60,7 +60,7 @@
   </div>
 
   <div class="card mb-4">
-    <div class="card-header fw-semibold"><i class="bi bi-tags me-1"></i>Dokument-Metadaten (optional)</div>
+    <div class="card-header fw-semibold"><i class="bi bi-tags me-1" aria-hidden="true"></i>Dokument-Metadaten (optional)</div>
     <div class="card-body">
       <div class="mb-3">
         <label class="form-label" for="default_tags">Standard-Tags</label>
@@ -82,7 +82,7 @@
   </div>
 
   <button type="submit" class="btn btn-primary">
-    <i class="bi bi-save"></i> Speichern
+    <i class="bi bi-save" aria-hidden="true"></i> Speichern
   </button>
 </form>
 {% endblock %}

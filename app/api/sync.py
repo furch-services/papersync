@@ -11,6 +11,12 @@ from app.core.csrf import verify_csrf_token
 from app.core.database import get_db_session
 from app.services.sync import SyncResult, SyncService
 
+_CSRF_ERROR_HTML = (
+    '<div class="alert alert-danger">'
+    '<i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>'
+    "Ungültiger CSRF-Token — bitte Seite neu laden.</div>"
+)
+
 router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
 
@@ -33,8 +39,7 @@ def trigger_sync(
     if not verify_csrf_token(csrf_token):
         if request.headers.get("HX-Request"):
             return HTMLResponse(
-                '<div class="alert alert-danger"><i class="bi bi-exclamation-triangle me-1"></i>'
-                "Ungültiger CSRF-Token — bitte Seite neu laden.</div>",
+                _CSRF_ERROR_HTML,
                 status_code=200,
             )
         return RedirectResponse("/dashboard?error=csrf", status_code=303)
@@ -42,7 +47,7 @@ def trigger_sync(
     if request.headers.get("HX-Request"):
         return HTMLResponse(
             '<div class="alert alert-info alert-dismissible fade show" role="alert">'
-            '<i class="bi bi-arrow-repeat me-1"></i> Synchronisation gestartet…'
+            '<i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i> Synchronisation gestartet…'
             '<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>'
         )
     return RedirectResponse("/dashboard?syncing=1", status_code=303)
@@ -73,8 +78,7 @@ async def trigger_test_run(
     if not verify_csrf_token(csrf_token):
         if request.headers.get("HX-Request"):
             return HTMLResponse(
-                '<div class="alert alert-danger"><i class="bi bi-exclamation-triangle me-1"></i>'
-                "Ungültiger CSRF-Token — bitte Seite neu laden.</div>",
+                _CSRF_ERROR_HTML,
                 status_code=200,
             )
         return RedirectResponse("/dashboard?error=csrf", status_code=303)

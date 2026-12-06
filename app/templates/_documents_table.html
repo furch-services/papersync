@@ -1,3 +1,4 @@
+{% if htmx %}<div id="documents-status" data-hx-swap-oob="innerHTML">{{ total }} Dokument{{ "e" if total != 1 }}{% if search %} für „{{ search }}"{% endif %}</div>{% endif %}
 <div class="px-3 pt-3 text-muted small">{{ total }} Dokument{{ "e" if total != 1 }}{% if search %} für „{{ search }}"{% endif %}</div>
 {% if rows %}
 <div class="table-responsive">
@@ -25,7 +26,7 @@
       <td>
         {% if row.paperless_url %}
         <a href="{{ row.paperless_url }}" target="_blank" rel="noopener noreferrer" title="In Paperless-ngx öffnen">
-          <i class="bi bi-box-arrow-up-right"></i> #{{ doc.paperless_document_id }}
+          <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> #{{ doc.paperless_document_id }}
         </a>
         {% else %}
         <span class="text-muted">—</span>
@@ -57,7 +58,7 @@
 
 {% else %}
 <div class="p-5 text-center text-muted">
-  <i class="bi bi-file-earmark-x fs-2 d-block mb-2"></i>
+  <i class="bi bi-file-earmark-x fs-2 d-block mb-2" aria-hidden="true"></i>
   {% if search %}Keine Dokumente für „{{ search }}" gefunden.{% else %}Noch keine Dokumente synchronisiert.{% endif %}
 </div>
 {% endif %}

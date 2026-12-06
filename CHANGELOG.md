@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `ACCESSIBILITY.md` with goals (WCAG 2.2 AA), status, known issues and how to report barriers;
+  issue template for accessibility problems
+
+### Fixed
+
+- Accessibility: brand blue darkened to `#1765d1` for sufficient contrast (5.5:1 instead of 3.6:1),
+  skip link to the main content, text alternative for the dashboard chart, status messages
+  announced to screen readers (sync results, saved settings, search result count), decorative
+  icons hidden from assistive technology
+
 ## [1.1.4] - 2026-12-06
 
 ### Changed
