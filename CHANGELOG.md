@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-06
+
+### Changed
+- Documentation: brand colours with a light header so the logo is readable, larger logo, links point to the docs of the newest release (`/stable/`)
+
+No changes to the application itself.
+
 ## [1.1.0] - 2026-12-06
 
 ### Added
