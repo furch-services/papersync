@@ -23,10 +23,11 @@ pip install -r requirements.txt
 export SECRET_KEY=$(python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")
 export DATABASE_URL=sqlite:///./data/papersync.db
 export APP_PASSWORD=dev
+export APP_ENV=development      # session cookie over plain HTTP
+export LOG_FILE=./logs/app.log  # default /app/logs only exists in the container
 mkdir -p data logs
 
-alembic upgrade head
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload   # applies migrations on startup
 ```
 
 The app is now running at `http://localhost:8000`. Log in with username `admin` and the password you set via `APP_PASSWORD`.
@@ -35,15 +36,17 @@ The app is now running at `http://localhost:8000`. Log in with username `admin` 
 
 ```
 app/
-  api/          # Route handlers
-  core/         # Config, auth, security utilities
-  models/       # SQLAlchemy models
-  schemas/      # Pydantic schemas
-  services/     # Papierkram and Paperless-ngx API clients
-  templates/    # Jinja2 HTML templates
-  static/       # Fonts, images, CSS
-tests/          # Pytest test suite
-alembic/        # Database migrations
+  api/            # Route handlers
+  core/           # Config, database, auth, CSRF, crypto, logging
+  models/         # SQLAlchemy models
+  repositories/   # Database queries
+  scheduler/      # APScheduler setup
+  services/       # Papierkram and Paperless-ngx API clients, sync service
+  templates/      # Jinja2 HTML templates (_*.html are HTMX partials)
+  static/         # Fonts, images
+migrations/       # Alembic migrations
+tests/            # Pytest test suite (unit/, integration/)
+docs/             # Documentation (MkDocs), see docs/developer/
 ```
 
 ## Architecture constraints

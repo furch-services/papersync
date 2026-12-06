@@ -51,3 +51,6 @@ CLAUDE.local.md
 
 # Brag video (generated marketing asset, not project source)
 brag-output/
+
+# MkDocs build output
+site/

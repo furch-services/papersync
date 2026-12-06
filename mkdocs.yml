@@ -1,0 +1,75 @@
+site_name: PaperSync
+site_description: Self-hosted sync of Papierkram invoices to Paperless-ngx
+site_url: https://papersync.readthedocs.io/
+repo_url: https://github.com/furch-services/papersync
+repo_name: furch-services/papersync
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; Furch Services — AGPL-3.0
+
+theme:
+  name: material
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue
+      accent: blue
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+
+nav:
+  - Home: index.md
+  - User guide:
+      - Getting started: user/getting-started.md
+      - Dashboard: user/dashboard.md
+      - Documents & CSV export: user/documents.md
+      - Logs: user/logs.md
+      - FAQ: user/faq.md
+  - Administrator guide:
+      - Installation: admin/installation.md
+      - Configuration: admin/configuration.md
+      - Reverse proxy: admin/reverse-proxy.md
+      - Security: admin/security.md
+      - Webhook: admin/webhook.md
+      - Operations: admin/operations.md
+      - Troubleshooting: admin/troubleshooting.md
+  - Developer guide:
+      - Architecture: developer/architecture.md
+      - Development setup: developer/setup.md
+      - Database & migrations: developer/database.md
+      - Document sources: developer/document-sources.md
+      - CI/CD & releases: developer/ci-cd.md
+      - Contributing: developer/contributing.md
