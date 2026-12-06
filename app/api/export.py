@@ -42,7 +42,7 @@ def _format_amount(value: float | None) -> str:
 def _row(doc: ProcessedDocument) -> list[str]:
     return [
         doc.uploaded_at.isoformat(timespec="seconds") if doc.uploaded_at else "",
-        _safe_text(doc.invoice_no),
+        _safe_text(doc.document_no),
         _safe_text(doc.document_date),
         _format_amount(doc.total_gross),
         doc.status,
