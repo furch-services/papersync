@@ -61,6 +61,6 @@ def build_stats(db: Session) -> StatsResponse:
     )
 
 
-@router.get("/api/stats", response_model=StatsResponse)
+@router.get("/api/stats")
 def get_stats(db: DbSession) -> StatsResponse:
     return build_stats(db)
