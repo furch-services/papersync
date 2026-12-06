@@ -6,6 +6,20 @@ ist maßgeblich.
 Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionsnummern
 folgen [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.1.5] - 2026-12-06
+
+### Hinzugefügt
+
+- `ACCESSIBILITY.md` mit Zielen (WCAG 2.2 AA), Stand, bekannten Einschränkungen und dem Weg,
+  Barrieren zu melden; Issue-Vorlage für Barrierefreiheitsprobleme
+
+### Behoben
+
+- Barrierefreiheit: Marken-Blau auf `#1765d1` abgedunkelt für ausreichenden Kontrast (5,5:1 statt
+  3,6:1), Sprunglink zum Hauptinhalt, Textalternative für das Dashboard-Diagramm,
+  Statusmeldungen werden Screenreadern angesagt (Sync-Ergebnisse, gespeicherte Einstellungen,
+  Anzahl der Suchtreffer), dekorative Icons sind für Hilfstechnik ausgeblendet
+
 ## [1.1.4] - 2026-12-06
 
 ### Geändert
