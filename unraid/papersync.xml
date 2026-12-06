@@ -12,12 +12,36 @@
   <Overview>
     Automatically syncs sent invoices from Papierkram to Paperless-ngx.
     Polls the Papierkram API for sent invoices, downloads them as PDFs, and uploads them to your Paperless-ngx instance.
-    Includes a password-protected web dashboard for status monitoring, manual sync, dry-run mode, and log viewing.
+    Includes a password-protected web dashboard with sync statistics, a list of all synced documents, CSV export, manual sync, dry-run mode and logs.
+    Documentation: https://docs.papersync.furch-services.de
     Single container — no external dependencies, no message queues.
   </Overview>
   <Beta>false</Beta>
-  <Version>1.0.2</Version>
+  <Version>1.1.0</Version>
   <Changes>
+    [h3]v1.1.0 (2026-12-06)[/h3]
+    [b]Added[/b]
+    [ul]
+    [li]Dashboard statistics with 14-day upload chart[/li]
+    [li]Documents page with search, status and links to Paperless-ngx[/li]
+    [li]CSV export of the sync history[/li]
+    [li]Documentation in English and German: docs.papersync.furch-services.de[/li]
+    [/ul]
+    [b]Changed[/b]
+    [ul]
+    [li]Image tag latest now follows releases only (main is published as edge)[/li]
+    [li]Dependency updates[/li]
+    [/ul]
+    [b]Fixed[/b]
+    [ul]
+    [li]/health reports the correct version[/li]
+    [li]Logs page pagination with special characters in the search[/li]
+    [/ul]
+    [b]Security[/b]
+    [ul]
+    [li]Updated cryptography 49.0.0 → 51.0.0 (CVE-2026-69247)[/li]
+    [/ul]
+
     [h3]v1.0.2 (2026-07-08)[/h3]
     [b]Tests[/b]
     [ul]
