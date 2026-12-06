@@ -26,6 +26,6 @@ python-multipart==0.0.32
 pydantic-settings==2.16.4
 
 # Testing
-pytest==9.1.1
+pytest==9.2.0
 pytest-cov==6.1.0
 respx==0.21.1
