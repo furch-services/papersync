@@ -17,8 +17,18 @@
     Single container — no external dependencies, no message queues.
   </Overview>
   <Beta>false</Beta>
-  <Version>1.1.4</Version>
+  <Version>1.1.5</Version>
   <Changes>
+    [h3]v1.1.5 (2026-12-06)[/h3]
+    [b]Fixed[/b]
+    [ul]
+    [li]Accessibility: better contrast, skip link, chart text alternative, screen reader announcements[/li]
+    [/ul]
+    [b]Added[/b]
+    [ul]
+    [li]ACCESSIBILITY.md and an issue template for accessibility problems[/li]
+    [/ul]
+
     [h3]v1.1.4 (2026-12-06)[/h3]
     [b]Changed[/b]
     [ul]
