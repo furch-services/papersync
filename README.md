@@ -2,10 +2,7 @@
   <img src="app/static/img/logo.svg" alt="PaperSync" width="300">
   <p><em>Your invoices, filed automatically.</em></p>
 
-  [![Quality Gate Status](https://sonarqube.furch-services.de/api/project_badges/measure?project=PaperSync&metric=alert_status&token=sqb_13d28642f6f40efc5e6c534261cc5da4b243dce7)](https://sonarqube.furch-services.de/dashboard?id=PaperSync)
-  [![Coverage](https://sonarqube.furch-services.de/api/project_badges/measure?project=PaperSync&metric=coverage&token=sqb_13d28642f6f40efc5e6c534261cc5da4b243dce7)](https://sonarqube.furch-services.de/dashboard?id=PaperSync)
-  [![Security Rating](https://sonarqube.furch-services.de/api/project_badges/measure?project=PaperSync&metric=software_quality_security_rating&token=sqb_13d28642f6f40efc5e6c534261cc5da4b243dce7)](https://sonarqube.furch-services.de/dashboard?id=PaperSync)
-  [![Maintainability Rating](https://sonarqube.furch-services.de/api/project_badges/measure?project=PaperSync&metric=software_quality_maintainability_rating&token=sqb_13d28642f6f40efc5e6c534261cc5da4b243dce7)](https://sonarqube.furch-services.de/dashboard?id=PaperSync)
+  [![Build](https://github.com/furch-services/papersync/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/furch-services/papersync/actions/workflows/build.yml)
 </div>
 
 ---
