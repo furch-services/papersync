@@ -23,7 +23,7 @@ curl -X POST "https://papersync.example.com/sync/trigger?dry_run=true" \
 ```
 
 | Status | Meaning |
-|---|---|
+| --- | --- |
 | `202 Accepted` | Sync started in the background |
 | `401 Unauthorized` | Token missing or wrong |
 | `503 Service Unavailable` | `WEBHOOK_SECRET` isn't set |

@@ -17,7 +17,7 @@ Browser ──HTTPS──▶ Proxy ──▶ FastAPI (Weboberfläche, /health, /
 ## Komponenten
 
 | Komponente | Aufgabe |
-|---|---|
+| --- | --- |
 | **FastAPI + Jinja2 + HTMX** | Serverseitig gerenderte Oberfläche mit Teil-Aktualisierungen; JSON-Endpunkte unter `/api/*` |
 | **APScheduler** | Führt den Sync alle N Minuten im Anwendungsprozess aus |
 | **SQLAlchemy + Alembic** | Datenzugriff und Schema-Migrationen (laufen beim Start) |
@@ -53,7 +53,8 @@ docs/, docs-de/   Diese Dokumentation (MkDocs), Englisch und Deutsch
    als `PENDING` vermerken
 5. **Auflösen**: Paperless-ngx nach dem Ergebnis offener Upload-Aufgaben fragen; die
    Paperless-Dokument-ID speichern und das Dokument als `UPLOADED` markieren
-6. **Festhalten**: Sync-Status und einen Log-Eintrag `Sync finished: uploaded=… skipped=… errors=…` schreiben
+6. **Festhalten**: Sync-Status und einen Log-Eintrag `Sync finished: uploaded=… skipped=… errors=…`
+   schreiben
 
 Ein fehlgeschlagener Download oder Upload markiert das Dokument als `FAILED` und erhöht den
 Versuchszähler; der nächste Sync versucht es erneut.

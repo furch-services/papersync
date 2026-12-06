@@ -7,7 +7,7 @@ liegen in `migrations/versions/` und laufen beim Start der Anwendung automatisch
 ## Tabellen
 
 | Tabelle | Inhalt |
-|---|---|
+| --- | --- |
 | `settings` | Einstellungen aus der Weboberfläche, eine Zeile; API-Zugangsdaten verschlüsselt |
 | `processed_documents` | Eine Zeile pro synchronisiertem Dokument: Status, Versuchszähler, Paperless-IDs, Rechnungsdaten. Das ist die Dedup-Tabelle |
 | `sync_state` | Letzter Sync, letzter erfolgreicher Sync, letzter Fehler, Gesamtzahl |
@@ -16,7 +16,7 @@ liegen in `migrations/versions/` und laufen beim Start der Anwendung automatisch
 ### Dokumentstatus
 
 | Status | Bedeutung |
-|---|---|
+| --- | --- |
 | `PENDING` | Nach Paperless-ngx hochgeladen, Ergebnis der Aufgabe noch unbekannt |
 | `UPLOADED` | Paperless-Dokument-ID bekannt, erledigt |
 | `FAILED` | Letzter Versuch fehlgeschlagen; `retry_count` zählt die Versuche. Ab `MAX_RETRIES` wird übersprungen |

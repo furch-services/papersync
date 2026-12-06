@@ -5,14 +5,14 @@ The dashboard is the start page after login.
 ## Actions
 
 | Button | What it does |
-|---|---|
+| --- | --- |
 | **Testlauf** | Dry run: lists the invoices that would be uploaded, uploads nothing |
 | **Jetzt synchronisieren** | Starts a sync right away, independent of the schedule |
 
 ## Status cards
 
 | Card | Meaning |
-|---|---|
+| --- | --- |
 | **Scheduler** | Whether automatic syncing is running, and when the next run is due |
 | **Letzter Sync** | Time of the last successful sync |
 | **Hochgeladen (gesamt)** | Documents uploaded to Paperless-ngx so far |

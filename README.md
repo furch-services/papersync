@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-next-line MD041 -- centered logo instead of a heading -->
 <div align="center">
   <img src="app/static/img/logo.svg" alt="PaperSync" width="300">
   <p><em>Your invoices, filed automatically.</em></p>
@@ -10,7 +11,9 @@
 
 ---
 
-Automatically syncs sent invoices from [Papierkram](https://www.papierkram.de) to [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx). Runs as a single self-hosted container behind a reverse proxy — no separate workers, no message queues.
+Automatically syncs sent invoices from [Papierkram](https://www.papierkram.de) to
+[Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx). Runs as a single self-hosted
+container behind a reverse proxy — no separate workers, no message queues.
 
 ## Documentation
 
@@ -18,16 +21,21 @@ Automatically syncs sent invoices from [Papierkram](https://www.papierkram.de) t
 
 Auch auf Deutsch: [Deutsche Dokumentation](https://docs.papersync.furch-services.de/de/stable/)
 
-- [User guide](https://docs.papersync.furch-services.de/en/stable/user/getting-started/): dashboard, documents, CSV export, logs
-- [Administrator guide](https://docs.papersync.furch-services.de/en/stable/admin/installation/): installation, configuration, reverse proxy, security, backup
-- [Developer guide](https://docs.papersync.furch-services.de/en/stable/developer/architecture/): architecture, local setup, tests, releases
+- [User guide](https://docs.papersync.furch-services.de/en/stable/user/getting-started/): dashboard,
+  documents, CSV export, logs
+- [Administrator guide](https://docs.papersync.furch-services.de/en/stable/admin/installation/):
+  installation, configuration, reverse proxy, security, backup
+- [Developer guide](https://docs.papersync.furch-services.de/en/stable/developer/architecture/):
+  architecture, local setup, tests, releases
 
 ## What it does
 
 - Polls the Papierkram API every N minutes for sent invoices (drafts are skipped)
-- Downloads each invoice as PDF and uploads it to Paperless-ngx with configurable tags, document type and correspondent
+- Downloads each invoice as PDF and uploads it to Paperless-ngx with configurable tags, document
+  type and correspondent
 - Prevents duplicate uploads and retries failed ones
-- Password-protected web UI: dashboard with statistics, documents list, CSV export, logs, manual sync and dry run
+- Password-protected web UI: dashboard with statistics, documents list, CSV export, logs, manual
+  sync and dry run
 
 ## Quick start
 
@@ -76,7 +84,9 @@ On **Unraid**, install PaperSync from Community Applications
 
 ## Contributing
 
-Contributions are welcome. See the [developer guide](https://docs.papersync.furch-services.de/en/stable/developer/architecture/) and read these before opening a PR:
+Contributions are welcome. See the [developer
+guide](https://docs.papersync.furch-services.de/en/stable/developer/architecture/) and read these
+before opening a PR:
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) — dev setup, architecture constraints, PR process
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — community standards
@@ -84,10 +94,11 @@ Contributions are welcome. See the [developer guide](https://docs.papersync.furc
 
 ## Maintainer
 
-PaperSync is developed and maintained by **[Furch Services](https://furch-services.de)** — IT-Dienstleister aus Norderstedt.
+PaperSync is developed and maintained by **[Furch Services](https://furch-services.de)** —
+IT-Dienstleister aus Norderstedt.
 
 | | |
-|---|---|
+| --- | --- |
 | **Name** | Maximilian Furch |
 | **Company** | Furch Services |
 | **Website** | [furch-services.de](https://furch-services.de) |

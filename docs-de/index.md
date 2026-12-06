@@ -43,7 +43,7 @@ selbst gehosteter Container: keine separaten Worker, keine Message Queues, keine
 ## Auf einen Blick
 
 | | |
-|---|---|
+| --- | --- |
 | **Bereitstellung** | Ein Docker-Container (`ghcr.io/furch-services/papersync`) |
 | **Datenhaltung** | SQLite in einem eingebundenen Volume |
 | **Technik** | Python 3.13, FastAPI, SQLAlchemy, Alembic, APScheduler, Jinja2, HTMX |

@@ -10,56 +10,86 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.1.1] - 2026-12-06
 
 ### Changed
-- Documentation: brand colours with a light header so the logo is readable, larger logo, links point to the docs of the newest release (`/stable/`)
+
+- Documentation: brand colours with a light header so the logo is readable, larger logo, links point
+  to the docs of the newest release (`/stable/`)
 
 No changes to the application itself.
 
 ## [1.1.0] - 2026-12-06
 
 ### Added
-- Dashboard statistics: totals for uploaded, skipped, failed and permanently failed documents and a 14-day upload chart (#5)
-- Documents page (`/documents`): paginated list of all processed documents with status, live search by invoice number and a direct link to each document in Paperless-ngx (#6)
-- CSV export of the full sync history (`/api/export/sync-history.csv`, "Export CSV" button on the documents page), formatted for German spreadsheet apps (#7)
-- Documentation for users, administrators and developers in English and German at https://docs.papersync.furch-services.de (#46)
+
+- Dashboard statistics: totals for uploaded, skipped, failed and permanently failed documents and a
+  14-day upload chart (#5)
+- Documents page (`/documents`): paginated list of all processed documents with status, live search
+  by invoice number and a direct link to each document in Paperless-ngx (#6)
+- CSV export of the full sync history (`/api/export/sync-history.csv`, "Export CSV" button on the
+  documents page), formatted for German spreadsheet apps (#7)
+- Documentation for users, administrators and developers in English and German at
+  <https://docs.papersync.furch-services.de> (#46)
 
 ### Changed
-- Docker image tag `latest` now points to the newest release only; the `main` branch is published as `edge`. Users on `latest` (including the Unraid template) get changes and database migrations with the next release.
-- Unauthenticated requests to `/api/*` return `401` instead of redirecting to `/login`; pages still redirect
-- Dependencies updated: uvicorn 0.55.0, httpx 0.29.0, pydantic-settings 2.16.4, argon2-cffi 25.1.0, tenacity 9.2.1, pytest 9.2.0
+
+- Docker image tag `latest` now points to the newest release only; the `main` branch is published as
+  `edge`. Users on `latest` (including the Unraid template) get changes and database migrations with
+  the next release.
+- Unauthenticated requests to `/api/*` return `401` instead of redirecting to `/login`; pages still
+  redirect
+- Dependencies updated: uvicorn 0.55.0, httpx 0.29.0, pydantic-settings 2.16.4, argon2-cffi 25.1.0,
+  tenacity 9.2.1, pytest 9.2.0
 - CI checks code style with Ruff; the release tag must match the app version
 
 ### Fixed
+
 - `/health` and the API docs reported version 1.0.0 instead of the installed version
 - Logs page: searches containing `&` or `#` broke when changing pages
 - Build validation in CI checked the `latest` image instead of the image built in the run
 
 ### Security
-- Updated `cryptography` 49.0.0 → 51.0.0: fixes CVE-2026-69247 (Bleichenbacher oracle in PKCS#7 decryption). PaperSync doesn't use the affected function, but the vulnerable version is no longer shipped
+
+- Updated `cryptography` 49.0.0 → 51.0.0: fixes CVE-2026-69247 (Bleichenbacher oracle in PKCS#7
+  decryption). PaperSync doesn't use the affected function, but the vulnerable version is no longer
+  shipped
 - Subresource Integrity hashes for all CDN assets (Bootstrap, Bootstrap Icons, HTMX, Chart.js)
 
 ## [1.0.2] - 2026-07-08
 
 ### Tests
-- Added integration tests for login/logout endpoints and core auth functions (`check_credentials`, `verify_session_token`, `revoke_session_token`)
-- Added unit tests for scheduler running paths (`start`, `stop`, `reschedule`, `get_status`) and `_sync_job` (success and exception handling)
+
+- Added integration tests for login/logout endpoints and core auth functions (`check_credentials`,
+  `verify_session_token`, `revoke_session_token`)
+- Added unit tests for scheduler running paths (`start`, `stop`, `reschedule`, `get_status`) and
+  `_sync_job` (success and exception handling)
 - Added `anon_client` fixture for unauthenticated route testing
 - Increased test coverage from 86% to 92%
 
 ## [1.0.1] - 2026-07-08
 
 ### Added
-- Dependabot configuration for automated dependency updates (pip, Docker, GitHub Actions), running weekly on Mondays
+
+- Dependabot configuration for automated dependency updates (pip, Docker, GitHub Actions), running
+  weekly on Mondays
 
 ### Security
-- Updated `python-multipart` 0.0.20 → 0.0.32: resolves 6 CVEs including denial-of-service via unbounded multipart part headers, quadratic querystring parsing, large preamble/epilogue data, arbitrary file write, negative Content-Length memory buffering, and parameter smuggling via RFC 2231/5987
-- Updated `cryptography` 45.0.3 → 49.0.0: resolves 3 CVEs including vulnerable OpenSSL included in wheels, buffer overflow with non-contiguous buffers, and subgroup attack due to missing validation for SECT curves
+
+- Updated `python-multipart` 0.0.20 → 0.0.32: resolves 6 CVEs including denial-of-service via
+  unbounded multipart part headers, quadratic querystring parsing, large preamble/epilogue data,
+  arbitrary file write, negative Content-Length memory buffering, and parameter smuggling via RFC
+  2231/5987
+- Updated `cryptography` 45.0.3 → 49.0.0: resolves 3 CVEs including vulnerable OpenSSL included in
+  wheels, buffer overflow with non-contiguous buffers, and subgroup attack due to missing validation
+  for SECT curves
 - Updated `pytest` 8.3.5 → 9.1.1: resolves vulnerable tmpdir handling
-- Replaced SHA-256 password hashing with Argon2 to prevent brute-force attacks on stored credentials (CWE-327, CWE-328, CWE-916)
-- Added explicit least-privilege `permissions` block to GitHub Actions workflow to enforce principle of least privilege regardless of repository defaults
+- Replaced SHA-256 password hashing with Argon2 to prevent brute-force attacks on stored credentials
+  (CWE-327, CWE-328, CWE-916)
+- Added explicit least-privilege `permissions` block to GitHub Actions workflow to enforce principle
+  of least privilege regardless of repository defaults
 
 ## [1.0.0] - 2026-05-30
 
 ### Added
+
 - Initial release: synchronizes sent invoices from Papierkram to Paperless-ngx
 - Password-protected web dashboard with status monitoring, manual sync, dry-run mode, and log viewer
 - Retry mechanism for failed document uploads with configurable `MAX_RETRIES`

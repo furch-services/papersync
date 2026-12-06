@@ -17,7 +17,7 @@ Browser ──HTTPS──▶ Proxy ──▶ FastAPI (web UI, /health, /api/*)  
 ## Components
 
 | Component | Role |
-|---|---|
+| --- | --- |
 | **FastAPI + Jinja2 + HTMX** | Server-rendered web UI with partial updates; JSON endpoints under `/api/*` |
 | **APScheduler** | Runs the sync every N minutes inside the app process |
 | **SQLAlchemy + Alembic** | Data access and schema migrations (run on startup) |

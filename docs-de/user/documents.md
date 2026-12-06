@@ -6,7 +6,7 @@ neueste zuerst, 50 pro Seite.
 ## Spalten
 
 | Spalte | Inhalt |
-|---|---|
+| --- | --- |
 | Rechnungsnr. | Rechnungsnummer aus Papierkram |
 | Rechnungsdatum | Rechnungsdatum |
 | Bruttobetrag | Bruttobetrag |
@@ -19,7 +19,7 @@ Der Paperless-Link erscheint, sobald Paperless-ngx den Upload fertig verarbeitet
 ## Status
 
 | Status | Bedeutung |
-|---|---|
+| --- | --- |
 | **Hochgeladen** | In Paperless-ngx, erledigt |
 | **Wartet auf Paperless** | Hochgeladen; Paperless-ngx verarbeitet es noch. Wird beim nächsten Sync aufgelöst |
 | **Fehlgeschlagen (n/max)** | Download oder Upload ist fehlgeschlagen. PaperSync versucht es beim nächsten Sync erneut |
@@ -37,7 +37,7 @@ oder teilen können.
 (`papersync-sync-history-JJJJ-MM-TT.csv`), unabhängig von Suche und Seitenaufteilung.
 
 | Spalte | Inhalt |
-|---|---|
+| --- | --- |
 | `synced_at` | Verarbeitungszeitpunkt, ISO 8601, UTC |
 | `invoice_no` | Rechnungsnummer |
 | `document_date` | Rechnungsdatum |

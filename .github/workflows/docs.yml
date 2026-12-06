@@ -5,6 +5,8 @@ on:
     branches:
       - main
     paths:
+      - "**/*.md"
+      - ".markdownlint-cli2.jsonc"
       - "docs/**"
       - "docs-de/**"
       - "mkdocs.yml"
@@ -15,6 +17,8 @@ on:
     branches:
       - main
     paths:
+      - "**/*.md"
+      - ".markdownlint-cli2.jsonc"
       - "docs/**"
       - "docs-de/**"
       - "mkdocs.yml"
@@ -53,3 +57,13 @@ jobs:
         env:
           NO_MKDOCS_2_WARNING: "1"
         run: mkdocs build --strict -f mkdocs.de.yml
+
+  markdownlint:
+    name: Lint Markdown
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run markdownlint
+        run: npx --yes markdownlint-cli2@0.24.2

@@ -26,7 +26,8 @@ in der Seitenleiste:
 3. **Sync-Optionen**
     - *Polling-Intervall*: wie oft PaperSync nach neuen Rechnungen sucht, in Minuten
     - *Standard-Tags*: Paperless-Tag-IDs als JSON-Array, z. B. `[5, 12]`
-    - *Standard-Dokumententyp* / *Standard-Korrespondent*: Paperless-IDs, die jedem Upload zugewiesen werden
+    - *Standard-Dokumententyp* / *Standard-Korrespondent*: Paperless-IDs, die jedem Upload
+      zugewiesen werden
 
 Klicken Sie auf **Speichern**. API-Schlüssel werden verschlüsselt gespeichert. Um einen
 vorhandenen Schlüssel zu behalten, lassen Sie das Feld beim erneuten Speichern leer.

@@ -8,7 +8,7 @@ PaperSync has two kinds of settings:
 ## Environment variables
 
 | Variable | Required | Default | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `SECRET_KEY` | yes | — | Fernet key. Encrypts stored API credentials and signs sessions and CSRF tokens |
 | `APP_PASSWORD` | yes | — | Password for the web UI |
 | `APP_USERNAME` | no | `admin` | Username for the web UI |
@@ -31,7 +31,7 @@ python3 -c "import secrets; print(secrets.token_hex(32))"
 ## Web UI settings
 
 | Setting | Description |
-|---|---|
+| --- | --- |
 | Papierkram API URL | e.g. `https://yourcompany.papierkram.de` (`/api/v1` is added automatically) |
 | Papierkram API Key | Bearer token from Papierkram → Einstellungen → API |
 | Paperless Base URL | URL of your Paperless-ngx instance |
