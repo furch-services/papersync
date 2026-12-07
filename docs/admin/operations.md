@@ -5,7 +5,7 @@
 `GET /health` needs no login and returns:
 
 ```json
-{"status": "ok", "database": "ok", "last_sync_at": null, "last_sync_status": "never", "version": "1.1.6"}
+{"status": "ok", "database": "ok", "last_sync_at": null, "last_sync_status": "never", "version": "1.1.7"}
 ```
 
 The Docker healthcheck in the [Compose example](installation.md#4-create-docker-composeyml)

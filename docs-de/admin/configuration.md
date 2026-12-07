@@ -37,6 +37,7 @@ python3 -c "import secrets; print(secrets.token_hex(32))"
 | Paperless Base URL | URL Ihrer Paperless-ngx-Instanz |
 | Paperless API Token | Token aus Ihrem Paperless-ngx-Benutzerprofil |
 | Polling-Intervall | Minuten zwischen automatischen Syncs. Änderungen gelten sofort |
+| Logs aufbewahren (Tage) | Wie lange Log-Einträge erhalten bleiben (Standard 30, höchstens 3650). Ältere Einträge werden einmal täglich und beim Speichern der Einstellungen gelöscht. `0` behält alle Logs |
 | Standard-Tags | Paperless-Tag-IDs als JSON-Array, z. B. `[5, 12]` |
 | Standard-Dokumententyp | Paperless-Dokumenttyp-ID |
 | Standard-Korrespondent | Paperless-Korrespondenten-ID |

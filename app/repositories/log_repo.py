@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from sqlalchemy.orm import Session
 
@@ -34,3 +34,14 @@ def get_logs(
         q.order_by(SyncLog.timestamp.desc()).offset((page - 1) * page_size).limit(page_size).all()
     )
     return items, total
+
+
+def delete_logs_older_than(db: Session, days: int) -> int:
+    """Delete log entries older than ``days`` days. ``days <= 0`` deletes nothing."""
+    if days <= 0:
+        return 0
+    # write_log stores UTC timestamps, so the cutoff is UTC too
+    cutoff = datetime.now(UTC) - timedelta(days=days)
+    deleted = db.query(SyncLog).filter(SyncLog.timestamp < cutoff).delete(synchronize_session=False)
+    db.flush()
+    return deleted

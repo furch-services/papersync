@@ -25,7 +25,8 @@ def test_stop_when_not_running_is_noop():
 def test_start_adds_job_and_starts_scheduler():
     with patch.object(scheduler, "_scheduler") as mock_sched:
         scheduler.start(10)
-        mock_sched.add_job.assert_called_once()
+        job_ids = [c.kwargs["id"] for c in mock_sched.add_job.call_args_list]
+        assert job_ids == [scheduler.JOB_ID, scheduler.LOG_CLEANUP_JOB_ID]
         mock_sched.start.assert_called_once()
 
 
@@ -99,3 +100,33 @@ def test_sync_job_handles_exception():
         scheduler._sync_job()  # must not raise
 
     mock_logger.error.assert_called_once()
+
+
+def test_cleanup_logs_uses_configured_retention():
+    mock_db = MagicMock()
+    cfg = MagicMock(log_retention_days=14)
+
+    @contextmanager
+    def fake_get_db():
+        yield mock_db
+
+    with (
+        patch.object(scheduler, "get_db", fake_get_db),
+        patch.object(scheduler.settings_repo, "get_settings", return_value=cfg),
+        patch.object(scheduler.log_repo, "delete_logs_older_than", return_value=3) as mock_del,
+        patch.object(scheduler.log_repo, "write_log") as mock_write,
+    ):
+        assert scheduler.cleanup_logs() == 3
+
+    mock_del.assert_called_once_with(mock_db, 14)
+    assert "Deleted 3 log entries older than 14 days" in mock_write.call_args.args[3]
+
+
+def test_cleanup_logs_handles_exception():
+    @contextmanager
+    def broken_get_db():
+        raise RuntimeError("db down")
+        yield  # pragma: no cover
+
+    with patch.object(scheduler, "get_db", broken_get_db):
+        assert scheduler.cleanup_logs() == 0

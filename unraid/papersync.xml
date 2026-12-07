@@ -17,8 +17,18 @@
     Single container — no external dependencies, no message queues.
   </Overview>
   <Beta>false</Beta>
-  <Version>1.1.6</Version>
+  <Version>1.1.7</Version>
   <Changes>
+    [h3]v1.1.7 (2026-12-07)[/h3]
+    [b]Added[/b]
+    [ul]
+    [li]Setting for how many days log entries are kept (default 30, 0 keeps all)[/li]
+    [/ul]
+    [b]Fixed[/b]
+    [ul]
+    [li]Only one sync runs at a time; the webhook answers 409 while a sync is running[/li]
+    [li]Compact page navigation on the log page instead of one link per page[/li]
+    [/ul]
     [h3]v1.1.6 (2026-12-07)[/h3]
     [b]Fixed[/b]
     [ul]

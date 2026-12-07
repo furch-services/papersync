@@ -6,6 +6,22 @@ ist maßgeblich.
 Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionsnummern
 folgen [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.1.7] - 2026-12-07
+
+### Hinzugefügt
+
+- Einstellung „Logs aufbewahren (Tage)“: Log-Einträge, die älter als die eingestellte Anzahl Tage
+  sind (Standard 30, `0` behält alle), werden einmal täglich und beim Speichern der Einstellungen
+  gelöscht
+
+### Behoben
+
+- Es läuft immer nur ein Sync gleichzeitig. Ein geplanter Lauf, der Button im Dashboard, der
+  Testlauf oder der Webhook starten keinen zweiten Sync mehr, solange einer läuft; der Webhook
+  antwortet in dem Fall mit `409 Conflict`
+- Die Logs-Seite zeigt eine kompakte Seitennavigation statt eines Links pro Seite, die bei vielen
+  Log-Einträgen das Layout gesprengt hat
+
 ## [1.1.6] - 2026-12-07
 
 ### Behoben

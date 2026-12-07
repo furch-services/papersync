@@ -53,19 +53,18 @@
     </table>
 
     {% if total_pages > 1 %}
-    <nav class="p-3">
-      <ul class="pagination pagination-sm mb-0">
-        <li class="page-item {% if page <= 1 %}disabled{% endif %}">
-          <a class="page-link" href="?page={{ page - 1 }}&level={{ level_filter | urlencode }}&search={{ search | urlencode }}">‹</a>
+    <nav class="p-3" aria-label="Seiten">
+      <ul class="pagination pagination-sm flex-wrap mb-0">
+        {% macro page_link(p, text, disabled=false, active=false, label=none) -%}
+        <li class="page-item {% if disabled %}disabled{% endif %} {% if active %}active{% endif %}">
+          <a class="page-link" href="?page={{ p }}&level={{ level_filter | urlencode }}&search={{ search | urlencode }}" aria-label="{{ label or ('Seite ' ~ p) }}">{{ text }}</a>
         </li>
-        {% for p in range(1, total_pages + 1) %}
-        <li class="page-item {% if p == page %}active{% endif %}">
-          <a class="page-link" href="?page={{ p }}&level={{ level_filter | urlencode }}&search={{ search | urlencode }}">{{ p }}</a>
-        </li>
-        {% endfor %}
-        <li class="page-item {% if page >= total_pages %}disabled{% endif %}">
-          <a class="page-link" href="?page={{ page + 1 }}&level={{ level_filter | urlencode }}&search={{ search | urlencode }}">›</a>
-        </li>
+        {%- endmacro %}
+        {{ page_link(page - 1, "‹", disabled=not page > 1, label="Vorherige Seite") }}
+        {% if page_numbers[0] > 1 %}{{ page_link(1, 1) }}{% if page_numbers[0] > 2 %}<li class="page-item disabled"><span class="page-link">…</span></li>{% endif %}{% endif %}
+        {% for p in page_numbers %}{{ page_link(p, p, active=(p == page)) }}{% endfor %}
+        {% if total_pages > page_numbers[-1] %}{% if total_pages - 1 > page_numbers[-1] %}<li class="page-item disabled"><span class="page-link">…</span></li>{% endif %}{{ page_link(total_pages, total_pages) }}{% endif %}
+        {{ page_link(page + 1, "›", disabled=page >= total_pages, label="Nächste Seite") }}
       </ul>
     </nav>
     {% endif %}

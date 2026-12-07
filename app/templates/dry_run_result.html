@@ -5,6 +5,12 @@
 
 <div class="card mb-3">
   <div class="card-body">
+    {% if result.already_running %}
+    <div class="alert alert-warning mb-0" role="status">
+      <i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>
+      Es läuft gerade eine Synchronisation. Starte den Testlauf, wenn sie fertig ist.
+    </div>
+    {% else %}
     <div class="row text-center g-3">
       <div class="col-md-4">
         <div class="fs-1 fw-bold text-primary">{{ result.uploaded }}</div>
@@ -19,13 +25,16 @@
         <div class="text-muted">Fehler</div>
       </div>
     </div>
+    {% endif %}
   </div>
 </div>
 
+{% if not result.already_running %}
 <div class="alert alert-info">
   <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
   Dies war ein Testlauf. Es wurden <strong>keine Dokumente</strong> in Paperless-ngx hochgeladen.
 </div>
+{% endif %}
 
 <a href="/dashboard" class="btn btn-primary"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Zum Dashboard</a>
 {% endblock %}

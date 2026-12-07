@@ -6,6 +6,7 @@ from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db_session
+from app.core.pagination import page_numbers
 from app.repositories import log_repo
 
 router = APIRouter()
@@ -41,6 +42,7 @@ def logs_page(
             "logs": items,
             "page": page,
             "total_pages": total_pages,
+            "page_numbers": page_numbers(page, total_pages),
             "total": total,
             "level_filter": level,
             "search": search,

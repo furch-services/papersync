@@ -40,7 +40,7 @@
 
 {% if total_pages > 1 %}
 <nav class="p-3" aria-label="Seiten">
-  <ul class="pagination pagination-sm mb-0">
+  <ul class="pagination pagination-sm flex-wrap mb-0">
     {% macro page_link(p, text, disabled=false, active=false) -%}
     <li class="page-item {% if disabled %}disabled{% endif %} {% if active %}active{% endif %}">
       {% set url = "/documents?page=" ~ p ~ "&search=" ~ (search | urlencode) %}

@@ -8,7 +8,8 @@ from sqlalchemy.orm import Session
 from app.core.crypto import encrypt
 from app.core.csrf import generate_csrf_token, verify_csrf_token
 from app.core.database import get_db_session
-from app.repositories import settings_repo
+from app.models.app_settings import MAX_LOG_RETENTION_DAYS
+from app.repositories import log_repo, settings_repo
 from app.scheduler import scheduler
 
 router = APIRouter()
@@ -40,6 +41,7 @@ def settings_save(
     default_tags: Annotated[str, Form()] = "",
     default_document_type: Annotated[str, Form()] = "",
     default_correspondent: Annotated[str, Form()] = "",
+    log_retention_days: Annotated[int | None, Form()] = None,
 ) -> Response:
     if not verify_csrf_token(csrf_token):
         cfg = settings_repo.get_or_create_settings(db)
@@ -66,6 +68,9 @@ def settings_save(
         int(default_correspondent) if default_correspondent.strip() else None
     )
 
+    if log_retention_days is not None:
+        cfg.log_retention_days = min(max(0, log_retention_days), MAX_LOG_RETENTION_DAYS)
+
     if papierkram_api_key.strip():
         cfg.papierkram_api_key_encrypted = encrypt(papierkram_api_key.strip())
     if paperless_api_token.strip():
@@ -73,6 +78,8 @@ def settings_save(
 
     settings_repo.save_settings(db, cfg)
     scheduler.reschedule(cfg.polling_interval_minutes)
+    # Apply a shorter retention right away instead of waiting for the daily job
+    log_repo.delete_logs_older_than(db, cfg.log_retention_days)
 
     if request.headers.get("HX-Request"):
         return HTMLResponse(
