@@ -6,11 +6,7 @@ import httpx
 os.environ.setdefault("SECRET_KEY", "20JYBYlqYwBOJcWMP7_7UC1ja3fPiJnXq10SEF09L6Q=")
 os.environ.setdefault("DATABASE_URL", "sqlite:///:memory:")
 
-from app.services.paperless import (  # noqa: E402
-    PaperlessService,
-    _build_multipart,
-    _multipart_content_type,
-)
+from app.services.paperless import PAPERLESS_API_VERSION, PaperlessService  # noqa: E402
 
 
 def _mock_response(json_data=None, status_code=200):
@@ -21,28 +17,12 @@ def _mock_response(json_data=None, status_code=200):
     return resp
 
 
-def test_build_multipart_contains_file():
-    result = _build_multipart("invoice.pdf", b"%PDF content", {}, [])
-    assert b"invoice.pdf" in result
-    assert b"%PDF content" in result
-    assert b"----PaperSyncBoundary" in result
-
-
-def test_build_multipart_with_data_fields():
-    result = _build_multipart("f.pdf", b"data", {"title": "Test", "created": "2024-01-01"}, [])
-    assert b"title" in result
-    assert b"Test" in result
-
-
-def test_build_multipart_with_tags():
-    result = _build_multipart("f.pdf", b"data", {}, [("tags", 5), ("tags", 12)])
-    assert result.count(b'name="tags"') == 2
-
-
-def test_multipart_content_type():
-    ct = _multipart_content_type()
-    assert "multipart/form-data" in ct
-    assert "PaperSyncBoundary" in ct
+def test_client_requests_supported_api_version():
+    svc = PaperlessService("https://paperless.example.com", "tok")
+    accept = svc._client.headers["Accept"]
+    svc.close()
+    assert accept == f"application/json; version={PAPERLESS_API_VERSION}"
+    assert PAPERLESS_API_VERSION >= 9
 
 
 def test_upload_document_no_tags():
@@ -54,13 +34,50 @@ def test_upload_document_no_tags():
     assert result == "uuid-abc"
 
 
-def test_upload_document_with_tags():
+def test_upload_document_with_tags_posts_once():
     mock_resp = _mock_response(json_data="uuid-xyz")
-    with patch.object(httpx.Client, "post", return_value=mock_resp):
+    with patch.object(httpx.Client, "post", return_value=mock_resp) as mock_post:
         svc = PaperlessService("https://paperless.example.com", "tok")
-        result = svc.upload_document(b"%PDF", "inv.pdf", tags=[1, 2])
+        result = svc.upload_document(
+            b"%PDF",
+            "inv.pdf",
+            title="Invoice 1",
+            created="2026-12-01",
+            correspondent=7,
+            document_type=3,
+            tags=[1, 2],
+        )
         svc.close()
     assert result == "uuid-xyz"
+    mock_post.assert_called_once()
+    data = mock_post.call_args.kwargs["data"]
+    assert data == {
+        "title": "Invoice 1",
+        "created": "2026-12-01",
+        "correspondent": "7",
+        "document_type": "3",
+        "tags": ["1", "2"],
+    }
+    assert "document" in mock_post.call_args.kwargs["files"]
+
+
+def test_upload_body_repeats_tag_field():
+    captured: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        captured.append(request)
+        return httpx.Response(200, json="uuid-body")
+
+    svc = PaperlessService("https://paperless.example.com", "tok")
+    svc._client._transport = httpx.MockTransport(handler)
+    result = svc.upload_document(b"%PDF", "inv.pdf", tags=[5, 12])
+    svc.close()
+    assert result == "uuid-body"
+    assert len(captured) == 1
+    body = captured[0].read()
+    assert body.count(b'name="tags"') == 2
+    assert b"%PDF" in body
+    assert captured[0].headers["Accept"].endswith(f"version={PAPERLESS_API_VERSION}")
 
 
 def test_get_task_status_found():
