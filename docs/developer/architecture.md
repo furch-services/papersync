@@ -58,6 +58,22 @@ docs/, docs-de/   This documentation (MkDocs), English and German
 A failed download or upload marks the document `FAILED` and increments its retry count;
 the next sync tries again.
 
+Only one sync runs at a time. `SyncService.run_sync` takes a process-wide lock without
+waiting; if it's held, the run is skipped and returns `already_running=True`. The dashboard
+and the test run show a notice, the webhook answers `409`. A thread lock is enough because
+the app runs as a single uvicorn worker with the scheduler in the same process.
+
+Paperless-ngx is called with `Accept: application/json; version=9`
+(`PAPERLESS_API_VERSION` in `app/services/paperless.py`). Paperless-ngx rejects versions
+outside its supported range with `406`.
+
+## Scheduled jobs
+
+| Job | Interval | Does |
+| --- | --- | --- |
+| `papersync_sync` | Polling interval from the settings | Runs the sync |
+| `papersync_log_cleanup` | Daily, and once on startup | Deletes log entries older than `log_retention_days` |
+
 ## Request handling
 
 - `AuthMiddleware` checks the session cookie on every request except `/login`,

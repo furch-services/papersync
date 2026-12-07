@@ -24,6 +24,16 @@ Das Entrypoint-Skript korrigiert beim Start die Besitzrechte der eingebundenen V
 Bleibt der Fehler, prüfen Sie, ob die Host-Verzeichnisse existieren und der Docker-Host
 `chown` darauf erlaubt.
 
+**Uploads scheitern mit `406 Not Acceptable` von Paperless-ngx.**
+Aktuelle Paperless-ngx-Versionen nehmen nur noch die REST-API-Versionen 9 und 10 an.
+PaperSync bis 1.1.5 hat Version 2 angefragt. Aktualisieren Sie auf 1.1.6 oder neuer und
+versuchen Sie die zwischenzeitlich fehlgeschlagenen Dokumente erneut, siehe
+[Betrieb](operations.md#endgultig-fehlgeschlagenes-dokument-erneut-versuchen).
+
+**„Sync skipped: another sync is already running“ in den Logs.**
+Erwartet: Es läuft immer nur ein Sync gleichzeitig. Der übersprungene Auslöser tut nichts;
+der nächste geplante Lauf erledigt, was noch offen ist.
+
 **`Too Many Requests` von Papierkram.**
 Erhöhen Sie das Polling-Intervall.
 

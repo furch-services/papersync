@@ -24,6 +24,12 @@ The dashboard is the start page after login.
   means a document was already uploaded or has permanently failed.
 - **Uploads — letzte 14 Tage**: uploads per day as a bar chart. Days are counted in UTC.
 
+## Only one sync at a time
+
+If you click **Jetzt synchronisieren** or **Testlauf** while a sync is running (for example
+a scheduled one), PaperSync doesn't start a second one and shows
+„Es läuft bereits eine Synchronisation“. Wait until it has finished and try again.
+
 ## Recent log entries
 
 The last ten log entries, refreshed automatically every 30 seconds. **Alle anzeigen**

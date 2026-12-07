@@ -59,6 +59,22 @@ docs/, docs-de/   Diese Dokumentation (MkDocs), Englisch und Deutsch
 Ein fehlgeschlagener Download oder Upload markiert das Dokument als `FAILED` und erhöht den
 Versuchszähler; der nächste Sync versucht es erneut.
 
+Es läuft immer nur ein Sync gleichzeitig. `SyncService.run_sync` nimmt eine prozessweite Sperre,
+ohne zu warten; ist sie belegt, wird der Lauf übersprungen und liefert `already_running=True`.
+Dashboard und Testlauf zeigen einen Hinweis, der Webhook antwortet mit `409`. Eine Thread-Sperre
+genügt, weil die App als einzelner uvicorn-Worker läuft und der Scheduler im selben Prozess.
+
+Paperless-ngx wird mit `Accept: application/json; version=9` angesprochen
+(`PAPERLESS_API_VERSION` in `app/services/paperless.py`). Versionen außerhalb des unterstützten
+Bereichs lehnt Paperless-ngx mit `406` ab.
+
+## Geplante Jobs
+
+| Job | Intervall | Aufgabe |
+| --- | --- | --- |
+| `papersync_sync` | Polling-Intervall aus den Einstellungen | Führt den Sync aus |
+| `papersync_log_cleanup` | Täglich und einmal beim Start | Löscht Log-Einträge, die älter als `log_retention_days` sind |
+
 ## Verarbeitung von Anfragen
 
 - `AuthMiddleware` prüft bei jeder Anfrage das Sitzungs-Cookie, außer bei `/login`,

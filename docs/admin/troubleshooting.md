@@ -23,6 +23,15 @@ Expected: sessions don't survive a container restart.
 The entrypoint fixes ownership of the mounted directories on startup. If it persists,
 check that the host directories exist and the Docker host allows `chown` on them.
 
+**Uploads fail with `406 Not Acceptable` from Paperless-ngx.**
+Current Paperless-ngx releases only accept REST API versions 9 and 10. PaperSync up to
+1.1.5 asked for version 2. Update to 1.1.6 or later, then retry the documents that failed
+in the meantime, see [Operations](operations.md#retrying-a-permanently-failed-document).
+
+**"Sync skipped: another sync is already running" in the logs.**
+Expected: only one sync runs at a time. The skipped trigger does nothing; the next
+scheduled run picks up whatever is left.
+
 **`Too Many Requests` from Papierkram.**
 Increase the polling interval.
 

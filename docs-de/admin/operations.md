@@ -19,6 +19,25 @@ nutzt diesen Endpunkt.
 
 Setzen Sie vorübergehend `LOG_LEVEL=DEBUG` für mehr Details.
 
+### Aufbewahrung der Logs
+
+Log-Einträge in der Datenbank bleiben so viele Tage erhalten, wie unter **Einstellungen** →
+**Logs aufbewahren (Tage)** eingestellt ist (Standard 30, `0` behält alle). Ältere Einträge
+werden einmal täglich, beim Start und beim Speichern der Einstellungen gelöscht. Die Log-Datei
+ist davon nicht betroffen; sie rotiert von selbst.
+
+Alle Log-Einträge in der Datenbank einmalig löschen:
+
+```bash
+docker compose exec papersync python -c \
+  "import sqlite3; c=sqlite3.connect('/app/data/papersync.db'); \
+   n=c.execute('DELETE FROM sync_logs').rowcount; c.commit(); c.execute('VACUUM'); print(n, 'gelöscht')"
+```
+
+`VACUUM` verkleinert die Datenbankdatei. Meldet der Befehl `database is locked`, läuft gerade
+ein Sync; versuchen Sie es kurz darauf erneut. Einstellungen und verarbeitete Dokumente bleiben
+erhalten.
+
 ## Sicherung und Wiederherstellung
 
 Alle dauerhaften Daten liegen in `./data/papersync.db`: Einstellungen (Zugangsdaten verschlüsselt),

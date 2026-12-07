@@ -19,6 +19,24 @@ uses this endpoint.
 
 Set `LOG_LEVEL=DEBUG` temporarily for more detail.
 
+### Log retention
+
+Log entries in the database are kept for the number of days set under **Einstellungen** →
+**Logs aufbewahren (Tage)** (default 30, `0` keeps everything). Older entries are deleted
+once a day, on startup and when the settings are saved. The log file isn't affected; it
+rotates on its own.
+
+To delete all log entries in the database once:
+
+```bash
+docker compose exec papersync python -c \
+  "import sqlite3; c=sqlite3.connect('/app/data/papersync.db'); \
+   n=c.execute('DELETE FROM sync_logs').rowcount; c.commit(); c.execute('VACUUM'); print(n, 'deleted')"
+```
+
+`VACUUM` shrinks the database file. If it reports `database is locked`, a sync is running;
+try again a moment later. Settings and processed documents are kept.
+
 ## Backup and restore
 
 Everything persistent lives in `./data/papersync.db`: settings (credentials encrypted),

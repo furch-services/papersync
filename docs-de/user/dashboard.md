@@ -24,6 +24,13 @@ Das Dashboard ist die Startseite nach der Anmeldung.
   heißt: Ein Dokument war schon hochgeladen oder ist endgültig fehlgeschlagen.
 - **Uploads — letzte 14 Tage**: Uploads pro Tag als Balkendiagramm. Die Tage werden in UTC gezählt.
 
+## Immer nur ein Sync gleichzeitig
+
+Klicken Sie auf **Jetzt synchronisieren** oder **Testlauf**, während schon ein Sync läuft
+(z. B. ein geplanter), startet PaperSync keinen zweiten und zeigt
+„Es läuft bereits eine Synchronisation“. Warten Sie, bis er fertig ist, und versuchen Sie es
+erneut.
+
 ## Letzte Log-Einträge
 
 Die zehn neuesten Log-Einträge, automatisch alle 30 Sekunden aktualisiert. **Alle anzeigen**

@@ -8,10 +8,10 @@ liegen in `migrations/versions/` und laufen beim Start der Anwendung automatisch
 
 | Tabelle | Inhalt |
 | --- | --- |
-| `settings` | Einstellungen aus der Weboberfläche, eine Zeile; API-Zugangsdaten verschlüsselt |
+| `settings` | Einstellungen aus der Weboberfläche, eine Zeile; API-Zugangsdaten verschlüsselt; `log_retention_days` (Standard 30, `0` behält alle Logs) |
 | `processed_documents` | Eine Zeile pro synchronisiertem Dokument: Status, Versuchszähler, Paperless-IDs, Rechnungsdaten. Das ist die Dedup-Tabelle |
 | `sync_state` | Letzter Sync, letzter erfolgreicher Sync, letzter Fehler, Gesamtzahl |
-| `sync_logs` | Log-Einträge für die Weboberfläche |
+| `sync_logs` | Log-Einträge für die Weboberfläche; ältere als `log_retention_days` werden täglich gelöscht |
 
 ### Dokumentstatus
 
@@ -30,7 +30,7 @@ liegen in `migrations/versions/` und laufen beim Start der Anwendung automatisch
     alembic revision -m "kurze beschreibung"
     ```
 
-    Nummerieren Sie wie die bestehenden (`003_…`) und setzen Sie `down_revision`.
+    Nummerieren Sie wie die bestehenden (`004_…`) und setzen Sie `down_revision`.
 3. SQLite kann die meisten Constraints nicht direkt ändern oder entfernen. Verwenden Sie den Batch-Modus:
 
     ```python
