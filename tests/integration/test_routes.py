@@ -195,10 +195,12 @@ def test_settings_save_applies_retention_immediately(client, db):
 
     _settings_row(db)
     now = datetime.now(UTC)
-    db.add_all([
-        SyncLog(timestamp=now - timedelta(days=10), level="INFO", source="t", message="old"),
-        SyncLog(timestamp=now, level="INFO", source="t", message="new"),
-    ])
+    db.add_all(
+        [
+            SyncLog(timestamp=now - timedelta(days=10), level="INFO", source="t", message="old"),
+            SyncLog(timestamp=now, level="INFO", source="t", message="new"),
+        ]
+    )
     db.commit()
 
     _post_settings(client, log_retention_days="5")
@@ -223,7 +225,8 @@ def test_logs_pagination_is_compact(client, db):
     assert html.count('class="page-item') <= 11
     assert "?page=60&" in html and "?page=1&" in html
     assert "?page=45&" not in html
-    assert 'aria-current="page">30<' in html
+    assert 'aria-label="Seite 30">30<' in html
+    assert '<li class="page-item  active">' in html
     assert "level=INFO" in html
 
 
