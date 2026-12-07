@@ -6,6 +6,16 @@ ist maßgeblich.
 Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionsnummern
 folgen [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.1.6] - 2026-12-07
+
+### Behoben
+
+- Uploads nach Paperless schlugen auf aktuellen Paperless-ngx-Servern mit `406 Not Acceptable`
+  fehl, weil diese nur noch die API-Versionen 9 und 10 annehmen. PaperSync fragt jetzt
+  API-Version 9 an.
+- Rechnungen mit Standard-Tags wurden zweimal an Paperless geschickt; jetzt geht jede Rechnung
+  genau einmal raus.
+
 ## [1.1.5] - 2026-12-06
 
 ### Hinzugefügt

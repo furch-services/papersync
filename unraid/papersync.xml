@@ -17,8 +17,14 @@
     Single container — no external dependencies, no message queues.
   </Overview>
   <Beta>false</Beta>
-  <Version>1.1.5</Version>
+  <Version>1.1.6</Version>
   <Changes>
+    [h3]v1.1.6 (2026-12-07)[/h3]
+    [b]Fixed[/b]
+    [ul]
+    [li]Paperless uploads failed with 406 Not Acceptable on current Paperless-ngx: PaperSync now requests API version 9[/li]
+    [li]Invoices with default tags were uploaded twice; each invoice is now sent once[/li]
+    [/ul]
     [h3]v1.1.5 (2026-12-06)[/h3]
     [b]Fixed[/b]
     [ul]

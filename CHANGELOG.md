@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.6] - 2026-12-07
+
+### Fixed
+
+- Paperless uploads failed with `406 Not Acceptable` on current Paperless-ngx servers, which only
+  accept API versions 9 and 10. PaperSync now requests API version 9.
+- Invoices with default tags were uploaded to Paperless twice; each invoice is now sent once.
+
 ## [1.1.5] - 2026-12-06
 
 ### Added
