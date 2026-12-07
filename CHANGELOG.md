@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Setting "Logs aufbewahren (Tage)": log entries older than the configured number of days
+  (default 30, `0` keeps everything) are deleted once a day and when the settings are saved
+
+### Fixed
+
+- Only one sync runs at a time. A scheduled run, the dashboard button, the test run or the
+  webhook no longer start a second sync while one is running; the webhook answers
+  `409 Conflict` in that case
+- The log page shows a compact page navigation instead of one link per page, which overflowed
+  the layout with many log entries
+
 ## [1.1.6] - 2026-12-07
 
 ### Fixed

@@ -52,3 +52,19 @@ def test_webhook_trigger_dry_run(client):
         )
     assert response.status_code == 202
     mock_sync.assert_called_once_with(dry_run=True)
+
+
+def test_webhook_trigger_already_running(client):
+    with (
+        patch.object(
+            __import__("app.core.config", fromlist=["settings"]).settings,
+            "WEBHOOK_SECRET",
+            "secret123",
+        ),
+        patch("app.api.sync.is_sync_running", return_value=True),
+        patch("app.api.sync._run_sync") as mock_sync,
+    ):
+        response = client.post("/sync/trigger", headers={"Authorization": "Bearer secret123"})
+    assert response.status_code == 409
+    assert response.json() == {"status": "already_running"}
+    mock_sync.assert_not_called()

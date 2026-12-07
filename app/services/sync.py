@@ -1,5 +1,6 @@
 import json
 import logging
+import threading
 from dataclasses import dataclass
 
 from sqlalchemy.orm import Session
@@ -12,6 +13,14 @@ from app.services.paperless import PaperlessService
 
 logger = logging.getLogger("papersync.sync")
 
+# One sync at a time across the whole process: the scheduler, the dashboard
+# button, the test run and the webhook all create their own SyncService.
+_sync_lock = threading.Lock()
+
+
+def is_sync_running() -> bool:
+    return _sync_lock.locked()
+
 
 @dataclass
 class SyncResult:
@@ -19,6 +28,7 @@ class SyncResult:
     skipped: int
     errors: int
     dry_run: bool
+    already_running: bool = False
 
 
 class SyncService:
@@ -116,6 +126,19 @@ class SyncService:
             sync_state_repo.record_sync_error(self._db, f"Sync completed with {errors} error(s)")
 
     def run_sync(self, dry_run: bool = False) -> SyncResult:
+        # Never wait for the lock: /sync/test runs on the event loop and would block it.
+        if not _sync_lock.acquire(blocking=False):
+            log_repo.write_log(self._db, "INFO", "sync",
+                f"Sync skipped (dry_run={dry_run}): another sync is already running")
+            return SyncResult(
+                uploaded=0, skipped=0, errors=0, dry_run=dry_run, already_running=True
+            )
+        try:
+            return self._run_sync_locked(dry_run)
+        finally:
+            _sync_lock.release()
+
+    def _run_sync_locked(self, dry_run: bool) -> SyncResult:
         sync_state_repo.record_sync_start(self._db)
         log_repo.write_log(self._db, "INFO", "sync", f"Sync started (dry_run={dry_run})")
 

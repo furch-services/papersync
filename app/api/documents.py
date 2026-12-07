@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.database import get_db_session
+from app.core.pagination import page_numbers
 from app.models.processed_document import FAILED, PENDING, UPLOADED, ProcessedDocument
 from app.repositories import document_repo, settings_repo
 
@@ -14,7 +15,6 @@ router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
 
 PAGE_SIZE = 50
-PAGE_WINDOW = 2
 
 DbSession = Annotated[Session, Depends(get_db_session)]
 
@@ -48,12 +48,6 @@ def status_info(doc: ProcessedDocument, max_retries: int) -> tuple[str, str]:
     if doc.status == FAILED:
         return f"Fehlgeschlagen ({doc.retry_count}/{max_retries})", "danger"
     return doc.status, "secondary"
-
-
-def page_numbers(page: int, total_pages: int) -> list[int]:
-    start = max(1, page - PAGE_WINDOW)
-    end = min(total_pages, page + PAGE_WINDOW)
-    return list(range(start, end + 1))
 
 
 @router.get("/documents", response_class=HTMLResponse)

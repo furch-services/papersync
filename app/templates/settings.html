@@ -56,6 +56,12 @@
         <input type="number" id="polling_interval_minutes" name="polling_interval_minutes" class="form-control input-narrow"
                value="{{ cfg.polling_interval_minutes }}" min="1" max="1440" required>
       </div>
+      <div class="mb-3">
+        <label class="form-label" for="log_retention_days">Logs aufbewahren (Tage)</label>
+        <input type="number" id="log_retention_days" name="log_retention_days" class="form-control input-narrow"
+               value="{{ cfg.log_retention_days }}" min="0" max="3650" required aria-describedby="log_retention_days_help">
+        <div class="form-text" id="log_retention_days_help">Ältere Log-Einträge werden einmal täglich gelöscht. <code>0</code> behält alle Logs.</div>
+      </div>
     </div>
   </div>
 

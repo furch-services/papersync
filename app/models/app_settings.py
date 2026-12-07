@@ -5,6 +5,9 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
 
+DEFAULT_LOG_RETENTION_DAYS = 30
+MAX_LOG_RETENTION_DAYS = 3650
+
 
 class AppSettings(Base):
     __tablename__ = "settings"
@@ -19,4 +22,8 @@ class AppSettings(Base):
     default_document_type: Mapped[int | None] = mapped_column(Integer, nullable=True)
     default_correspondent: Mapped[int | None] = mapped_column(Integer, nullable=True)
     sync_non_draft_only: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    # Days to keep log entries in the database; 0 keeps them forever.
+    log_retention_days: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=DEFAULT_LOG_RETENTION_DAYS, server_default="30"
+    )
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=func.now(), onupdate=func.now())

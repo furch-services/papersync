@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.core.csrf import verify_csrf_token
 from app.core.database import get_db_session
-from app.services.sync import SyncResult, SyncService
+from app.services.sync import SyncResult, SyncService, is_sync_running
 
 _CSRF_ERROR_HTML = (
     '<div class="alert alert-danger">'
@@ -43,6 +43,15 @@ def trigger_sync(
                 status_code=200,
             )
         return RedirectResponse("/dashboard?error=csrf", status_code=303)
+    if is_sync_running():
+        if request.headers.get("HX-Request"):
+            return HTMLResponse(
+                '<div class="alert alert-warning alert-dismissible fade show" role="alert">'
+                '<i class="bi bi-hourglass-split me-1" aria-hidden="true"></i> '
+                "Es läuft bereits eine Synchronisation. Bitte warte, bis sie fertig ist."
+                '<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>'
+            )
+        return RedirectResponse("/dashboard?syncing=1", status_code=303)
     background_tasks.add_task(_run_sync, dry_run=False)
     if request.headers.get("HX-Request"):
         return HTMLResponse(
@@ -65,6 +74,8 @@ def webhook_trigger(
         authorization, f"Bearer {settings.WEBHOOK_SECRET}"
     ):
         return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+    if is_sync_running():
+        return JSONResponse({"status": "already_running"}, status_code=409)
     background_tasks.add_task(_run_sync, dry_run=dry_run)
     return JSONResponse({"status": "started"}, status_code=202)
 

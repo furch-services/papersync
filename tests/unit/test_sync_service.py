@@ -134,3 +134,42 @@ def test_sync_handles_upload_error(db):
 
     assert result.errors == 1
     assert result.uploaded == 0
+
+
+def test_run_sync_skips_while_another_sync_runs(db):
+    from app.models.sync_log import SyncLog
+    from app.services import sync as sync_module
+
+    _make_settings(db)
+    assert sync_module._sync_lock.acquire(blocking=False)
+    try:
+        assert sync_module.is_sync_running() is True
+        with patch("app.services.sync.PapierkramService") as MockPK, \
+             patch("app.services.sync.PaperlessService") as MockPL:
+            result = SyncService(db).run_sync()
+        MockPK.assert_not_called()
+        MockPL.assert_not_called()
+    finally:
+        sync_module._sync_lock.release()
+
+    assert result.already_running is True
+    assert (result.uploaded, result.skipped, result.errors) == (0, 0, 0)
+    messages = [log.message for log in db.query(SyncLog).all()]
+    assert any("already running" in m for m in messages)
+    assert not any(m.startswith("Sync started") for m in messages)
+    assert sync_module.is_sync_running() is False
+
+
+def test_run_sync_releases_lock_after_exception(db):
+    import pytest
+
+    from app.services import sync as sync_module
+
+    _make_settings(db)
+    with patch("app.services.sync.PapierkramService") as MockPK, \
+         patch("app.services.sync.PaperlessService"):
+        MockPK.side_effect = RuntimeError("boom")
+        with pytest.raises(RuntimeError):
+            SyncService(db).run_sync()
+
+    assert sync_module.is_sync_running() is False
