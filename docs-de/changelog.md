@@ -6,7 +6,7 @@ ist maßgeblich.
 Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die Versionsnummern
 folgen [Semantic Versioning](https://semver.org/lang/de/).
 
-## [Unreleased]
+## [1.1.7] - 2026-12-07
 
 ### Hinzugefügt
 
