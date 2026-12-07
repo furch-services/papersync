@@ -8,10 +8,10 @@ live in `migrations/versions/` and run automatically when the app starts
 
 | Table | Content |
 | --- | --- |
-| `settings` | Web UI settings, a single row; API credentials encrypted |
+| `settings` | Web UI settings, a single row; API credentials encrypted; `log_retention_days` (default 30, `0` keeps all logs) |
 | `processed_documents` | One row per synced document: status, retry count, Paperless IDs, invoice metadata. This is the dedup table |
 | `sync_state` | Last sync, last successful sync, last error, total count |
-| `sync_logs` | Log entries shown in the web UI |
+| `sync_logs` | Log entries shown in the web UI; older than `log_retention_days` are deleted daily |
 
 ### Document status
 
@@ -30,7 +30,7 @@ live in `migrations/versions/` and run automatically when the app starts
     alembic revision -m "short description"
     ```
 
-    Number it like the existing ones (`003_…`) and set `down_revision`.
+    Number it like the existing ones (`004_…`) and set `down_revision`.
 3. SQLite can't alter or drop most constraints in place. Use batch mode:
 
     ```python

@@ -13,6 +13,8 @@ selbst gehosteter Container: keine separaten Worker, keine Message Queues, keine
   Korrespondenten in Paperless-ngx hoch
 - Merkt sich, was bereits hochgeladen wurde, damit nichts doppelt hochgeladen wird
 - Wiederholt fehlgeschlagene Uploads und gibt nach einer einstellbaren Anzahl Versuchen auf
+- Führt immer nur einen Sync gleichzeitig aus und löscht alte Log-Einträge nach einer
+  einstellbaren Anzahl Tage
 - Bietet eine passwortgeschützte Weboberfläche mit Dashboard, Statistiken, einer Liste aller
   synchronisierten Dokumente, CSV-Export und Logs
 

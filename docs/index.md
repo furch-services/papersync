@@ -13,6 +13,7 @@ self-hosted container: no separate workers, no message queues, no external datab
   document type and correspondent
 - Remembers what it has uploaded, so nothing is uploaded twice
 - Retries failed uploads and gives up after a configurable number of attempts
+- Runs one sync at a time and deletes old log entries after a configurable number of days
 - Offers a password-protected web UI with dashboard, statistics, a list of all synced
   documents, CSV export and logs
 
