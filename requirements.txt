@@ -14,7 +14,7 @@ httpx==0.29.0
 tenacity==9.2.1
 
 # Security & encryption
-cryptography==51.0.0
+cryptography==51.0.1
 itsdangerous==2.2.0
 argon2-cffi==25.1.0
 
